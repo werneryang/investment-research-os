@@ -442,3 +442,16 @@ overflow-wrap:anywhere}
 .lin-compute{background:color-mix(in srgb,var(--c1) 22%,transparent)}.lin-fetch{background:color-mix(in srgb,var(--c3) 22%,transparent)}
 .lin-dataset{background:color-mix(in srgb,var(--c2) 24%,transparent)}.lin-source{background:color-mix(in srgb,var(--c7) 22%,transparent)}
 .lin-sig{font-size:.8rem;color:var(--muted);margin-right:.25em}
+
+.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 24px}
+.home-actions a,.home-case{padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.home-actions a{display:grid;gap:6px;border-top:3px solid var(--accent);text-decoration:none}
+.home-actions a:hover strong,.home-actions a:focus-visible strong{text-decoration:underline}
+.home-actions strong{font-size:1.3rem}
+.home-actions span{color:var(--fg)}
+.home-case{margin:24px 0}
+.home-case h2{margin:0}
+.home-case ol{display:flex;flex-wrap:wrap;gap:12px 32px;padding-left:1.5rem}
+.home-tools{display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);padding:16px 0}
+.navlinks:empty{display:none}
+@media(max-width:600px){.home-actions{grid-template-columns:1fr}.home-case ol{display:grid}}

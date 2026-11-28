@@ -42,15 +42,6 @@ def _shelves(content, model):
     return direct, related
 
 
-def _cap_state(model, obj):
-    states = {c['state'] for c in model['capabilities'] if c['routes'][0]['object'] == obj}
-    if 'data' in states:
-        return L('已有数据', 'data available')
-    if 'registered' in states:
-        return L('数据已登记', 'data registered')
-    return L('规划中', 'planned') if 'planned' in states else ''
-
-
 def _company_name(rec):
     title = tx(rec['title'])
     for sep in ('：', ': '):
@@ -73,15 +64,14 @@ def coverage_matrix(tax, published):
                     diverging=False, row_head=L('对象 \\ 问题', 'Object \\ question'),
                     legend=L('已发布研究数；— 表示尚无研究', 'published studies; — means none yet'),
                     link=lambda o, q: f'research.html?object={o}&question={q}')
-    return (f'<details class="home-matrix" open><summary>{L("研究覆盖：对象 × 问题", "Coverage: object × question")}</summary>'
+    return (f'<details class="home-matrix"><summary>{L("研究覆盖：对象 × 问题", "Coverage: object × question")}</summary>'
             f'{table}</details>')
 
 
 def home_page(content, model, latest, build):
     tax = content['classification']
     members = _members(content)
-    leads = {c['lead']: c for c in content.get('collections', {}).values()}
-    direct, related = _shelves(content, model)
+    direct, _ = _shelves(content, model)
     published = [r for r in model['studies'] if r['published'] and r['id'] not in members]
     companies = [r for r in model['studies'] if r['published'] and r['id'] in members]
     cutoffs = [str(i['result']['data_cutoff']) for i in latest.values() if i['result'].get('data_cutoff')]
@@ -92,83 +82,44 @@ def home_page(content, model, latest, build):
     meta = L(f'{counts} · 最新数据截至 {e(newest)} · 个人研究记录，不构成投资建议',
              f'{counts} · latest data {e(newest)} · personal research record, not investment advice')
 
-    questions = []
-    for q, v in tax['questions'].items():
-        n = sum(any(r['available'] and r['question'] == q for r in rec['routes']) for rec in published)
-        if n:
-            questions.append((n, f'<a class="pill" href="research.html?question={e(q)}">{e(label(v["name"]))} <span>{n}</span></a>'))
-    pills = ''.join(p for _, p in sorted(questions, key=lambda x: -x[0]))
-
     cards, empty = [], []
     for obj, v in tax['objects'].items():
         name = e(label(v['name']))
-        own = [r for s in v['children'] for r in direct.get((obj, s), []) if r['published']]
-        if not own:
-            extra = len({sid for s in v['children'] for sid in related.get((obj, s), set())})
-            hint = L('、', ', ').join(x for x in (_cap_state(model, obj), L(f'另见 {extra} 项', f'{extra} related') if extra else '') if x)
-            empty.append(f'<a href="browse/{e(obj)}/">{name}</a>'
-                         + (f'<span class="muted">{L(f"（{hint}）", f" ({hint})")}</span>' if hint else ''))
-            continue
-        rows, firms = [], 0
-        for s, sv in sorted(v['children'].items(), key=lambda x: not direct.get((obj, x[0]))):
-            shelf = direct.get((obj, s), [])
-            n = sum(r['published'] and r['id'] not in leads for r in shelf)
-            pending = sum(not r['published'] for r in shelf)
-            extra = len(related.get((obj, s), set()))
-            only_leads = shelf and all(r['id'] in leads for r in shelf)  # 合集另列一行
-            if (n or pending or extra) and not only_leads:
-                count = str(n) if n else L(f'另见 {extra}', f'{extra} related') if extra else L('未发布', 'unpublished')
-                rows.append(f'<li><a href="browse/{e(obj)}/#{e(s)}">{e(label(sv))}</a><span class="muted">{count}</span></li>')
-            for rec in shelf:
-                c = leads.get(rec['id'])
-                listed = [r for r in companies if c and r['id'] in c['members']]
-                if not listed:
-                    continue
-                firms += len(listed)
-                links = ' · '.join(f'<a href="studies/{e(r["id"])}/">{e(_company_name(r))}</a>' for r in listed)
-                rows.append(f'<li><a href="browse/{e(obj)}/#{e(s)}">{te(c["name"])}</a><span class="muted">{L(f"{len(listed)} 家", f"{len(listed)}")}</span></li>'
-                            f'<li class="collection-links"><span class="muted">{L("直达公司", "Go to a company")}</span><p>{links}</p></li>')
-            # 登记里写了 home_group 的研究（如公司季度财报）按组在首页单列一行并直达；没有该字段的研究只计入子类数量
-            groups: dict[str, list[dict]] = {}
-            for rec in shelf:
-                g = content['studies'].get(rec['id'], {}).get('home_group')
-                if g and rec['published'] and rec['id'] not in leads and rec['id'] in latest:
-                    groups.setdefault(g, []).append(rec)
-            for g, recs in groups.items():
-                links = ' · '.join(
-                    f'<a href="studies/{e(r["id"])}/">{e(_company_name(r))}</a> '
-                    f'<span class="muted">{L("截至", "to")} {e(str(latest[r["id"]]["result"].get("data_cutoff", "—")))}</span>' for r in recs)
-                rows.append(f'<li><a href="browse/{e(obj)}/#{e(s)}">{te(g)}</a><span class="muted">{L(f"{len(recs)} 项", f"{len(recs)}")}</span></li>'
-                            f'<li class="collection-links"><span class="muted">{L("直达研究", "Go to a study")}</span><p>{links}</p></li>')
-        refs = [m for m in model['references'] if any(r['object'] == obj for r in m['routes'])]
-        if refs:
-            n = sum(m['record_count'] for m in refs)
-            rows.append(f'<li><a href="browse/{e(obj)}/#references">{L("参照资料（不计入研究）", "Reference materials (not studies)")}</a>'
-                        f'<span class="muted">{L(f"{n} 条", f"{n} records")}</span></li>')
-        studies = sum(r['id'] not in leads for r in own)
-        count = L(' · ', ' · ').join(x for x in (L(f'{studies} 项', f'{studies} studies') if studies else '',
-                                                 L(f'{firms} 家公司', f'{firms} companies') if firms else '') if x)
-        cards.append(f'<section class="object-card"><h2><a href="browse/{e(obj)}/">{name} ›</a>'
-                     f'<span class="muted">{count}</span></h2><ul>{"".join(rows)}</ul></section>')
-    none = (f'<p class="small muted">{L("尚无研究：", "No studies yet: ")}{" · ".join(empty)}</p>') if empty else ''
+        link = f'<a class="pill" href="browse/{e(obj)}/">{name}</a>'
+        if any(r['published'] for subject in v['children'] for r in direct.get((obj, subject), [])):
+            cards.append(link)
+        else:
+            empty.append(link)
+    none = (f'<details><summary>{L("其他研究对象", "Other research objects")}</summary>'
+            f'<p class="question-pills">{" ".join(empty)}</p></details>') if empty else ''
     loose = sum(not _primary(r) for r in published)
     if loose:
         none += (f'<p class="small"><a href="research.html#object-unclassified">'
                  f'{L(f"{loose} 项研究尚未分类", f"{loose} unclassified studies")}</a></p>')
     search = (f'<form class="home-search" action="research.html" method="get" role="search">'
-              f'<input type="search" name="search" aria-label="{L("搜索研究", "Search research")}" '
-              f'placeholder="{L("搜索研究、问题或公司，例如 估值、收益率曲线、NVIDIA", "Search studies, questions or companies, e.g. valuation, yield curve, NVIDIA")}">'
+              f'<input id="home-query" type="search" name="search" aria-label="{L("搜索研究", "Search research")}" '
+              f'placeholder="{L("按公司或问题查研究，例如 NVIDIA、收益率曲线", "Search research by company or question, e.g. NVIDIA, yield curve")}">'
               f'<button type="submit">{L("搜索", "Search")}</button><a href="research.html">{L("高级筛选", "Advanced filters")}</a></form>')
     atlas = "../method-atlas/" if is_en() else "method-atlas/"
+    replay = atlas + "results/20261126-execute-market-drawdown-replays.html"
     body = (f'<header class="hero"><div class="wrap"><h1>Investment Research OS</h1>'
-            f'<p class="tagline">{L("用公开数据做可复现的美国市场研究：利率、资产、行业与公司。每项结果附数据来源、检查与适用范围。", "Reproducible research on US markets from public data: rates, asset classes, industries and companies. Every result carries its sources, checks and scope.")}</p>'
-            f'<p class="small muted">{meta}</p></div></header><main class="wrap home">{search}'
-            f'<p class="question-pills"><span class="muted">{L("按问题", "By question")}</span>{pills} '
-            f'<a class="pill" href="{atlas}">{L("研究方法库", "Research method atlas (Chinese)")}</a></p>'
-            f'<div class="object-cards">{"".join(cards)}</div>{none}{coverage_matrix(tax, published)}'
-            f'<p class="small home-more"><a href="research.html#data-plans">{L("数据与规划", "Data and plans")}</a> · '
-            f'<a href="sources.html#references">{L("分类与产业关系资料", "Classifications and business relationships")}</a> · '
-            f'<a href="map.html">{L("研究能力地图", "Capability map")}</a></p></main>')
+            f'<p class="tagline">{L("用公开数据研究市场、行业与公司。", "Market, industry and company research using public data.")}</p>'
+            f'<p class="small muted">{meta}</p></div></header><main class="wrap home">'
+            f'<div class="home-actions"><a href="research.html"><strong>{L("看研究成果", "Explore research")}</strong>'
+            f'<span>{L("公司报告、市场研究与历史分析", "Company reports, market studies and historical analysis")}</span></a>'
+            f'<a href="{atlas}"><strong>{L("找研究方法", "Find a research method")}</strong>'
+            f'<span>{L("按投资逻辑或研究环节查方法卡", "Browse method cards by investment logic or research stage (Chinese)")}</span></a></div>'
+            f'<label for="home-query">{L("搜索研究目录（公司、报告与研究问题）", "Search the research directory by company, report or question")}</label>{search}'
+            f'<section class="home-case"><h2>{L("跟着案例做研究", "Follow a research case")}</h2>'
+            f'<p>{L("市场下跌时，怎样判断压力到了哪一层？", "During a market drawdown, how far has financial stress spread?")}</p>'
+            f'<ol><li><a href="{atlas}#method=market-drawdown-layer-diagnosis">{L("查看判断方法", "Examine the method")}</a></li>'
+            f'<li><a href="{replay}#findings">{L("对照四次历史回放", "Compare four historical episodes")}</a></li>'
+            f'<li><a href="{replay}#limitations">{L("查看信号局限与待解问题", "Inspect limitations and open questions")}</a></li></ol></section>'
+            f'<section><h2>{L("按研究对象浏览", "Browse by research object")}</h2>'
+            f'<p class="question-pills">{" ".join(cards)}</p>{none}{coverage_matrix(tax, published)}</section>'
+            f'<nav class="home-tools" aria-label="{L("辅助导航", "Supporting resources")}"><a href="map.html">{L("研究能力地图", "Capability map")}</a>'
+            f'<a href="sources.html">{L("数据资源目录", "Data sources")}</a>'
+            f'<a href="methods.html">{L("数据、方法与状态", "Data, methods and status")}</a></nav></main>')
     return shell('Investment Research OS', body, build, page='index.html', active='index.html')
 
 

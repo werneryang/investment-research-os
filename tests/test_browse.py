@@ -29,18 +29,13 @@ def site():
     return content, model, latest
 
 
-def test_home_lists_objects_with_subtypes_and_defers_filters(site):
+def test_home_lists_objects_and_defers_subtypes_to_the_directory(site):
     content, model, latest = site
     html = home_page(content, model, latest, BUILD)
     assert 'action="research.html"' in html and 'href="research.html">高级筛选' in html
-    assert 'href="browse/assets/">大类资产 ›' in html and 'href="browse/company/">公司 ›' in html
-    # The rates curve is the only primary study under rates; equities appear only through the multi-asset study.
-    assert 'href="browse/assets/#rates">国债与利率</a><span class="muted">1<' in html
-    assert 'href="browse/assets/#equity">股票市场整体</a><span class="muted">另见 1<' in html
-    # A collection counts its companies, not its lead study.
-    assert '1 家公司' in html and 'href="studies/company_apple/">Apple</a>' in html
-    assert '尚无研究：' in html and 'href="browse/industry/"' in html  # no published industry study
-    assert 'research.html?question=prices' in html and 'research.html?question=valuation' not in html
+    assert 'href="browse/assets/">大类资产</a>' in html and 'href="browse/company/">公司</a>' in html
+    assert 'href="browse/assets/#rates"' not in html and 'href="studies/company_apple/"' not in html
+    assert '<summary>其他研究对象</summary>' in html and 'href="browse/industry/"' in html
     assert '最新数据截至 2026-10-30' in html
 
 
@@ -62,9 +57,7 @@ def test_company_page_counts_companies_and_lists_members(site):
     assert 'href="../../studies/company_apple/">Apple</a>' in html and '<table>' in html
 
 
-def test_home_card_links_grouped_quarterly_earnings_studies(site):
-    """登记里写了 home_group 的研究在首页公司卡片单列一行直达；没有运行时不出现，不影响其他卡片与计数。"""
-    from investment_os.site.i18n import load_phrases, use
+def test_company_page_keeps_quarterly_earnings_studies(site):
     content, model, latest = site
     base = home_page(content, model, latest, BUILD)
     assert '公司季度财报' not in base and 'earnings_googl_2026q3' not in base
@@ -74,11 +67,7 @@ def test_home_card_links_grouped_quarterly_earnings_studies(site):
         for r in rec['routes']:
             if rec['published']:
                 r['available'], r['href'] = True, f"studies/{rec['id']}/#{r['target']}"
-    html = home_page(content, model, latest, BUILD)
-    assert 'href="browse/company/#issuer">公司季度财报</a><span class="muted">1 项</span>' in html
-    assert 'href="studies/earnings_googl_2026q3/">Alphabet</a> <span class="muted">截至 2026-10-28</span>' in html
-    assert 'href="studies/company_apple/">Apple</a>' in html  # 年度财报入口不变
-    with use("en", load_phrases(PROJECT_ROOT)):
-        en = home_page(content, model, latest, BUILD)
-    assert 'Company quarterly earnings</a><span class="muted">1</span>' in en
-    assert 'href="studies/earnings_googl_2026q3/">Alphabet</a> <span class="muted">to 2026-10-28</span>' in en
+    assert 'earnings_googl_2026q3' not in home_page(content, model, latest, BUILD)
+    html = object_page(content, model, latest, BUILD, 'company')
+    assert 'href="../../studies/earnings_googl_2026q3/"' in html and '截至 2026-10-28' in html
+    assert 'href="../../studies/company_apple/">Apple</a>' in html

@@ -258,7 +258,14 @@ def test_home_uses_paired_routes_and_stable_targets(loaded):
     _register_test_routes(loaded)
     run_study(loaded, write_study(loaded))
     home = build_site(loaded, loaded / '_site').read_text()
-    assert 'href="browse/assets/#rates"' in home
+    assert 'href="browse/assets/"' in home
+    assert 'href="browse/assets/#rates"' not in home
+    assert home.index('看研究成果') < home.index('跟着案例做研究') < home.index('按研究对象浏览')
+    assert 'class="home-matrix" open' not in home
+    case = (loaded / '_site/method-atlas/results/20261126-execute-market-drawdown-replays.html').read_text()
+    for anchor in ('findings', 'limitations'):
+        assert f'20261126-execute-market-drawdown-replays.html#{anchor}' in home
+        assert f'id="{anchor}"' in case
     page = (loaded / '_site/research.html').read_text()
     assert 'href="studies/ust_curve_test/#curve"' in page
     summary = json.loads((loaded / '_site/summary.json').read_text())
