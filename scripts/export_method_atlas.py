@@ -51,7 +51,7 @@ def document(title, body):
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{esc(title)} · 研究方法库</title><link rel="stylesheet" href="../app.css">'
             '<main class="public-results"><nav><a href="../../">OS 首页</a> · '
-            '<a href="../">方法图谱</a> · <a href="./">全部成果</a></nav>'
+            '<a href="../">方法图谱</a> · <a href="./">方法提取与实测案例</a></nav>'
             f'<h1>{esc(title)}</h1>{body}</main></html>')
 
 
@@ -142,6 +142,9 @@ def build(library, out):
         sections = builder.split_sections(text)
         body = ''.join(f'<h2>{esc(k)}</h2>{render(v)}' for k, v in sections.items()
                        if k in {"为什么测", "结果", "和预期对照", "两家对照", "发现的缺口与后续", "复核"})
+        if path.stem == "20261126-execute-market-drawdown-replays":
+            body = body.replace("<h2>结果</h2>", '<h2 id="findings">结果</h2>').replace(
+                "<h2>发现的缺口与后续</h2>", '<h2 id="limitations">发现的缺口与后续</h2>')
         if not body:
             body = render(text.split('# ' + title, 1)[1])
         meta = yaml.safe_load(text.split("---", 2)[1])
@@ -166,7 +169,7 @@ def build(library, out):
         body.append('</ul>')
     body.append('<h2>全部方法卡</h2><ul>')
     body.extend(f'<li><a href="../#method={c["id"]}">{esc(c["name_zh"])}</a></li>' for c in data["cards"])
-    (dest / "index.html").write_text(document("研究成果", ''.join(body) + '</ul>'))
+    (dest / "index.html").write_text(document("方法提取与实测案例", ''.join(body) + '</ul>'))
     (out / "catalog.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     for path in out.rglob("*"):
         if path.is_file() and PRIVATE.search(path.read_text()):

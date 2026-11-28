@@ -175,7 +175,7 @@ def shell(title: str, body: str, build: dict[str, Any], *, page: str, active: st
         scripts = f'<script defer src="{up}{CHART_JS}{q}"></script>\n' + scripts
     current = ' aria-current="page"'
     nav = "".join(f'<a href="{tree}{href}"{current if href == active else ""}>{e(L(*label))}</a>'
-                  for href, label in NAV)
+                  for href, label in NAV if page != "index.html")
     zh_href, en_href = "../" * (depth + 1) + page, tree + "en/" + page
     if is_en():
         switch = (f'<a class="lang-switch" href="{e(zh_href)}" hreflang="zh-CN" lang="zh-CN" data-lang="zh">中文</a>')

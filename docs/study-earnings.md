@@ -85,7 +85,7 @@ uv run iros run config/studies/earnings_googl_2026q3.yaml
 3. `uv run iros earnings fetch`（需要 `.env` 中的 `SEC_USER_AGENT`）下载原文并核对；用 `shasum -a 256` 把 SHA256 填进登记。`iros earnings check` 零错误才往下：它会列出 profile 的结构问题、值不在原文、恒等式不成立、摘录不逐字、双语文字不全。
 4. 与走查记录逐项对照（方法同 [第 7 节](#7-首次交付核对2026-11-16)：重算的占比、利润率、同比与环比、现金流转换与走查记录里的计算值全部一致）。
 5. `iros earnings bundle`、`iros run config/studies/earnings_<id>.yaml`，在干净的已提交状态下运行（manifest 的 dirty 为 false），再 `iros verify <run_id>` 复现一致。
-6. 研究定义的 `limitations` 写这家公司的真实限制；`site/content.yaml` 登记研究（参照 `earnings_googl_2026q3`：`label`、`home_group: 公司季度财报`、两条 routes、`entity_ids`、`study_order`），`site/en.yaml` 补该公司专有文字的英文（登记里的双语文字不需要）。
+6. 研究定义的 `limitations` 写这家公司的真实限制；`site/content.yaml` 登记研究（参照 `earnings_googl_2026q3`：`label`、两条 routes、`entity_ids`、`study_order`），`site/en.yaml` 补该公司专有文字的英文（登记里的双语文字不需要）。
 7. 放行时只归档这一次运行：从只含该运行的隔离目录执行 `iros archive save`，推送 `archive` 分支，再合并 main（部署会恢复它）。合并和部署分别核对；线上页显示新季度、首页公司卡片出现入口。
 8. 个股判断、论点与估值不写在本仓库，写到 company-dossiers。
 
@@ -120,7 +120,7 @@ uv run iros run config/studies/earnings_googl_2026q3.yaml
 
 ## 9. 首页入口
 
-首页公司卡片的「公司季度财报」一行（含直达研究的链接）由 `site/content.yaml` 中研究条目的 `home_group` 字段生成，不在代码里点名公司：任何登记了 `home_group: 公司季度财报` 且已有运行的研究都会列在该行，链接文字是公司名加「截至」数据截止日（披露日）。新增季度研究（下一季度或另一家公司）时给它同样的 `home_group`，并在 `site/en.yaml` 保留该组名的译文即可；没有 `home_group` 的研究只计入子类数量。
+从首页「按研究对象浏览」进入「公司」，即可按子类查看已登记的季度财报及数据截止日；已有运行的条目可直达研究页面。
 
 ### 分部利润尚未披露的季度
 
