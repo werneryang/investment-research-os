@@ -102,7 +102,10 @@ def home_page(content, model, latest, build):
               f'<button type="submit">{L("搜索", "Search")}</button><a href="research.html">{L("高级筛选", "Advanced filters")}</a></form>')
     atlas = "../method-atlas/" if is_en() else "method-atlas/"
     replay = atlas + "results/20261126-execute-market-drawdown-replays.html"
-    body = (f'<header class="hero"><div class="wrap"><h1>Investment Research OS</h1>'
+    directory = L("https://werneryang.github.io/", "https://werneryang.github.io/en/")
+    body = (f'<header class="hero"><div class="wrap">'
+            f'<p class="small"><a href="{directory}">{L("← 返回项目导航", "← Back to project directory")}</a></p>'
+            '<h1>Investment Research OS</h1>'
             f'<p class="tagline">{L("用公开数据研究市场、行业与公司。", "Market, industry and company research using public data.")}</p>'
             f'<p class="small muted">{meta}</p></div></header><main class="wrap home">'
             f'<div class="home-actions"><a href="research.html"><strong>{L("看研究成果", "Explore research")}</strong>'
