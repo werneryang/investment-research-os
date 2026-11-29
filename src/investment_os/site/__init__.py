@@ -47,7 +47,7 @@ from ..maintenance import check_calendar
 from ..registry import Registry
 from .capability import capability_page, summary
 from .collect import collect_runs, datasets, fundamentals_datasets, ordered_studies
-from .common import repo_url
+from .common import e, repo_url
 from .notes import note_catalog, write_pages
 from ..notes import load_notes
 from . import browse, discovery
@@ -113,7 +113,8 @@ def _copy_run(root: Path, item: dict[str, Any], dest: Path, phrases: dict[str, s
         if src.name == "report.html":
             text = src.read_text(encoding="utf-8").replace(
                 "<main><h1>",
-                '<main><p style="margin:0 0 1rem"><a href="../../index.html">← 返回研究总览</a></p><h1>', 1)
+                f'<main><p style="margin:0 0 1rem"><a href="../../studies/{e(manifest["study_id"])}/">'
+                '← 返回研究详情</a></p><h1>', 1)
             (dest / "report.html").write_text(text, encoding="utf-8")
         elif src.suffix == ".png":
             (dest / "figures").mkdir(exist_ok=True)

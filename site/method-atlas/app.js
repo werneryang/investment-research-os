@@ -83,6 +83,8 @@
   function save(push = false) {
     const p = new URLSearchParams();
     for (const [key, value] of Object.entries(state)) if (value !== DEFAULT[key]) p.set(key, value);
+    // A link with a method and no panel opens detail, so keep the list state explicit.
+    if (state.panel === 'list') p.set('panel', 'list');
     p.set('method', state.id);
     p.delete('id');
     const url = location.pathname + location.search + '#' + p.toString();
@@ -234,7 +236,7 @@
     const mechanisms = data.mechanisms.filter(m => c.mechanisms.includes(m.type));
     const where = mechanisms.map(m => `<button class="chip" data-mech="${esc(m.type)}">${esc(m.name)}</button>`).join('') + c.common.map(label => `<span class="tag">通用 · ${esc(label)}</span>`).join('');
     const tab = (id, label) => `<button data-tab="${id}" aria-pressed="${state.tab === id}">${label}</button>`;
-    $('#detail').innerHTML = `<button class="detail-back" data-action="back-list">← 返回</button><article class="detail-panel ${c.ui.batch}">
+    $('#detail').innerHTML = `<button class="detail-back" type="button" data-action="back-list">← 返回方法导航</button><article class="detail-panel ${c.ui.batch}">
       <header class="detail-header">
         <div class="detail-tags">${badge(c)}<span class="tag">${esc(STATUS[c.status] || c.status)}</span><span class="tag">${esc(KIND[c.kind] || c.kind)}</span>${mixFlag(c) ? `<span class="tag mix-flag">${mixFlag(c)}</span>` : ''}</div>
         <h2>${esc(c.name_zh)}</h2><p class="english">${esc(c.name_en)}</p>
@@ -300,6 +302,7 @@
     else return;
     render(); save(true);
     if (narrow() || b.closest('#detail')) scrollTo({ top: 0, behavior: 'auto' });
+    if (b.dataset.action === 'back-list') $('#main').focus({ preventScroll: true });
   });
   $('#search').addEventListener('input', e => { if (data) { state.q = e.target.value; renderResults(); save(); } });
   for (const field of ['availability', 'scope']) $('#' + field).addEventListener('change', e => { if (data) { state[field] = e.target.value; renderResults(); save(); } });

@@ -129,7 +129,12 @@ def test_noindex_chinese_only_markdown_tables_safe_links_and_metadata_catalog(pr
     assert '<html lang="zh-CN">' in page and 'localStorage.getItem("lang")' not in page
     assert 'hreflang="en"' not in page and '<img' not in page.replace('<img class="badge"','<badge')
     assert not (out/'robots.txt').exists()  # Project-path robots cannot govern the host.
-    assert (out/'notes/companies/AAPL/2026-11-17/index.html').exists()
+    assert '<a href="../">← 返回当日报告</a>' in page
+    date_index = out/'notes/companies/AAPL/2026-11-17/index.html'
+    company_index = date_index.parent.parent/'index.html'
+    assert '<a href="../">← 返回公司报告目录</a>' in date_index.read_text()
+    assert '<a href="../../">← 返回报告总目录</a>' in company_index.read_text()
+    assert '<a href="../research.html">← 返回全部研究</a>' in (out/'notes/index.html').read_text()
     records=note_catalog(notes,{'by_cik':{'320193':'cik_320193'}})
     assert records[0]['kind']=='note' and records[0]['entity_ids']==['cik_320193']
     assert 'body' not in json.dumps(records) and 'source_sha256' not in json.dumps(records)
