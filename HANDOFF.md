@@ -2,7 +2,7 @@
 
 按 README「开发流程」约定：开始任务时先读本文件，结束时如有待接手事项再更新。已完成的条目保留结论，方便核对。
 
-更新于 2026-11-26。
+更新于 2026-11-28。
 
 ## 1. FRED 当前版本序列改走官方 API（已完成）
 
@@ -100,6 +100,7 @@
 - [已处理 2026-11-26] 2026-11-26 · market-drawdown-layer-diagnosis · 整理时补充 · 回放判定算不算卡的“整理时补充”没有约定：E4 2024-08-05 的 VIX 期限结构倒挂按整理时补充可判第 2 层，只按作者的步骤只能判第 1 层；两份记录对它的标注也不一致（E1 写“卡的整理时补充”，E4 写“卡外”）。用户 2026-11-26 已决定：执行实测的判定不算整理时补充，只按作者的步骤判，整理时补充的指标只作旁证；请方法库按此登记 · methodology/records/fred-us-market-drawdown-2024-20261126.yaml 的 technical_review · 处理结果：方法库提交 637667d 把用户决定写进执行实测的约定：判定只按作者的步骤，整理时补充只作旁证
 - [已处理 2026-11-27] 2026-11-27 · capex-boom-credit-transition（方法库 1c2bb95）· 执行实测 · 1873 年铁路回放执行记录已做技术复核（未经人工），通过并有 5 处更正，都不改结论，G33–G38 不受影响；请把方法库 executions 条目的复核状态同步为技术复核 · methodology/records/hist-us-railroad-capex-1873-20261126.yaml 的 technical_review · 处理结果：方法库提交 0988a39 在 executions 条目另加 technical_review（pass_with_corrections），review 仍为 pending，等用户复核
 - [未处理] 2026-11-27 · capex-boom-credit-transition（方法库 1c2bb95）· 执行实测 · 1873 年回放记录追加两节：CFC 页面原图核对（违约分母是约 20 亿而非 30 亿，1873-09 至 1876-01 有违约的铁路债约占 39%、仍未解决约 26½%，原记录自算的 26.1%、17.8% 作废）；补上 Sprague（1910）纽约清算所周报（危机前后准备金率与贷存比）。G33–G38 不受影响；若方法库的执行条目引用了违约占比，请按此更正 · methodology/records/hist-us-railroad-capex-1873-20261126.yaml 的 technical_review_addendum、supplement_sprague
+- [未处理] 2026-11-28 · option-expression-instrument-choice（方法库 f1251e1）· 第 3、5 步 · 缺口 G41 的两问已实测：剩余时间低（含持有到期）时，实际涨幅在 0 与“卖腿上方 0–0.4σ”之间价差优于单买 Call，以上单买 Call 更好，剩余时间充足时价差没有优势；“权利金太贵”可量为回本所需的“预期幅度 ÷ 隐含幅度”，持有到期约 0.4σ（平值 Call 价格的定价恒等式，数据吻合），IV/RV 与 IV 分位分组没有改变结构间的比较；样本偏弱、重叠，只有约 4 个月 · methodology/records/ib-us-option-call-vs-spread-20261128.yaml
 
 ## 8. NVIDIA FY27 Q3 季度研究：FCF 口径适配（已上线）
 
@@ -190,3 +191,10 @@
 - [用户 2026-11-27 决定先跳过] Poor's 1872-73 版（T2 可得的版本）：在 HathiTrust，`uc1.b4647624`（v.5 1872-1873，Full view），另有 Cornell 本 `coo.31924061906529`；Internet Archive 没有。HathiTrust 的页面、图片、文字接口对脚本和内置浏览器都有 Cloudflare 人机验证，只有目录 API 能用。要做时由用户下载（卷首 1871 财年全国汇总、Northern Pacific、Lake Superior & Mississippi、St. Paul & Pacific 条目）放本机后再读。
 - [已完成 2026-11-27] Sprague（1910）纽约清算所周报已补进记录（`supplement_sprague`）：1873-08-16、09-13 及停发周报期间 09-27 至 11-08 共 9 个时点，表格按页面原图核对、与 Sprague 正文的 10-18 缺口和比率一致。OCR 文字在用户同意后下载到本机临时目录，不入库。
 - [已完成 2026-11-27] CFC 1876 汇总的页面图核对：原文分母是约 20 亿美元（OCR 把 2 读成 3），原文百分比 39% 与 26½% 自洽，记录自算的 26.1%、17.8% 作废；国外持有 253,400,000 美元确认。更正写在记录末尾的 `technical_review_addendum`。
+
+## 15. 期权结构选择的执行实测（方法库缺口 G41，2026-11-28）
+
+- 记录 `methodology/records/ib-us-option-call-vs-spread-20261128.yaml`，脚本 `scripts/option_structure_compare.py`（测试 `tests/test_option_structure_compare.py`）。
+- 数据是用户自己的 IB 期权链与日线（legosmos，经共享盘只读），按第 5 项的先例只在本机：`.env` 里 `IROS_LEGOSMOS_OPTION_CHAIN`、`IROS_LEGOSMOS_DAILY_BARS`，缓存、分档收益表和输入清单在 `data/option_structure_compare/`（不入库）。公开记录只留以隐含幅度为单位的门槛比值和定性结论；受保护区段 2026-05-04 至 07-28 拒读。
+- 结论见「给方法库」2026-11-28 条。未做：技术复核（最好另开会话）；虚值买腿、看跌、方差互换口径；离场参数（属下游执行）。
+- 待办：样本再积累几个月（尤其有上涨段）后用 `--offline` 以外的完整运行重跑，看交叉点和回本线是否稳定；新数据的运行另写 `rerun_supplementary`。
