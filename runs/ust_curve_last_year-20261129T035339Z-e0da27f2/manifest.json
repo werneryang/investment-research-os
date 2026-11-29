@@ -1,0 +1,164 @@
+{
+  "run_id": "ust_curve_last_year-20261129T035339Z-e0da27f2",
+  "study_id": "ust_curve_last_year",
+  "study_path": "config/studies/ust_curve_last_year.yaml",
+  "study_config": {
+    "study_id": "ust_curve_last_year",
+    "title": "近一年美国国债收益率曲线变化",
+    "question": "最近一年美国国债名义票面收益率曲线的水平、斜率与曲率如何变化？",
+    "result_type": "descriptive",
+    "branch": "rates_curve",
+    "scope": {
+      "market": "US",
+      "currency": "USD",
+      "start": "2025-11-29",
+      "end": "2026-11-29",
+      "frequency": "daily",
+      "vintage_policy": "latest",
+      "relative_dates": {
+        "start": "today-1y",
+        "end": "today"
+      },
+      "evaluated_at": "2026-11-29T03:53:39+00:00",
+      "data_checked_at": {
+        "ust_par_yield_curve": "2026-11-29T03:53:25+00:00",
+        "fred_dgs10": "2026-11-29T03:53:25+00:00"
+      }
+    },
+    "data": {
+      "curve": "ust_par_yield_curve",
+      "cross_check": {
+        "dataset": "fred_dgs10",
+        "required": false
+      }
+    },
+    "method": {
+      "key_tenors": [
+        "3M",
+        "2Y",
+        "5Y",
+        "10Y",
+        "30Y"
+      ],
+      "spreads": [
+        [
+          "2Y",
+          "10Y"
+        ],
+        [
+          "3M",
+          "10Y"
+        ]
+      ],
+      "curvature": [
+        "2Y",
+        "5Y",
+        "10Y"
+      ],
+      "curve_snapshots": [
+        "start",
+        "end"
+      ],
+      "min_coverage": 0.95
+    },
+    "benchmark": "期初曲线（窗口内首个有效交易日）",
+    "evaluation": [
+      "标准化结果与原始快照逐点抽查一致（独立解析路径）",
+      "Treasury 10 年与 FRED DGS10 一致性检查（同一上游，不构成独立验证）",
+      "固定数据版本可重现（iros verify）"
+    ],
+    "limitations": [
+      "票面收益率（par yield）曲线，不是零息或远期曲线，也不是债券或债券基金的持有期回报",
+      "名义收益率，未扣除通胀",
+      "期间描述，不含预测或交易含义；相关变化不构成因果解释",
+      "窗口终点为运行当天，最新一两个交易日可能尚未发布",
+      "Treasury 官网不提供历史版本，使用本地快照；结果对应快照内容"
+    ]
+  },
+  "study_config_hash": "f92cb43a2c5e27a9495c1aa142992fc6e54d2dd91f284171d32838e542e75929",
+  "started_at": "2026-11-29T03:53:39+00:00",
+  "code": {
+    "package_version": "0.1.0",
+    "source_hash": "001aa48dc77bc66b36523a069f9c39dafe4180c72d81dfc0f26ae52ec41ab7da",
+    "git_commit": "34b208c2699a191fc357c460affc3d5b77dde0ab",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.0",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.3"
+  },
+  "pins": {},
+  "status": "partial",
+  "inputs": [
+    {
+      "role": "curve",
+      "used": true,
+      "dataset_id": "ust_par_yield_curve",
+      "version_id": "v20261129T035309Z-ee18d2c9",
+      "content_hash": "ee18d2c95013f799934049ecbd5737c55a9395bc234b39290fea26c7a9422c18",
+      "source_status": "use_verified",
+      "use": "descriptive",
+      "use_scope": {
+        "status": "partial",
+        "uncovered": [
+          [
+            "2026-10-23",
+            "2026-11-29"
+          ]
+        ],
+        "verified_ranges": [
+          [
+            "2024-01-01",
+            "2026-10-22"
+          ]
+        ],
+        "record_dates": [
+          "2026-10-23"
+        ]
+      }
+    },
+    {
+      "role": "cross_check",
+      "used": true,
+      "dataset_id": "fred_dgs10",
+      "version_id": "v20261129T035325Z-0ca31b36",
+      "content_hash": "0ca31b36a1e410647bd67834d6260f2579cb74c0698011814537979725dc3f03",
+      "source_status": "access_verified",
+      "use": "descriptive"
+    }
+  ],
+  "result_hash": "2747ad98cf721381adeb7fda4b97fcd898508df9210b3afaeee0f031d1634f42",
+  "warnings": [],
+  "unsupported": [],
+  "outputs": [
+    {
+      "path": "runs/ust_curve_last_year-20261129T035339Z-e0da27f2/result.json",
+      "sha256": "4c3924fb4f039cbbe1b961199d8c91be7c2b5fa19da01a8a38489950f5b71450"
+    },
+    {
+      "path": "reports/ust_curve_last_year/ust_curve_last_year-20261129T035339Z-e0da27f2/report.md",
+      "sha256": "c11fcf090c6add27939049b3fd18e2f78373ecf5dbba98f28656944014967a97"
+    },
+    {
+      "path": "reports/ust_curve_last_year/ust_curve_last_year-20261129T035339Z-e0da27f2/report.html",
+      "sha256": "497107ddccb0622395ca470f374d2e082787f08e88b3e43fdea39dff7a132fa5"
+    },
+    {
+      "path": "reports/ust_curve_last_year/ust_curve_last_year-20261129T035339Z-e0da27f2/figures/curve_snapshots.png",
+      "sha256": "924c3d84200bbe2d4fa56703f81cdc7b2284e969324470b11b7d57d9f247ff06"
+    },
+    {
+      "path": "reports/ust_curve_last_year/ust_curve_last_year-20261129T035339Z-e0da27f2/figures/key_tenors.png",
+      "sha256": "c678adf6bca34bba102e6d3e781c12af6fad7564520855802013f21f4c7175b1"
+    },
+    {
+      "path": "reports/ust_curve_last_year/ust_curve_last_year-20261129T035339Z-e0da27f2/figures/spreads.png",
+      "sha256": "a459a185c5deb8123984cb34ceb5f298f81b07970363028e02037c79dcfe9382"
+    }
+  ],
+  "finished_at": "2026-11-29T03:53:40+00:00"
+}
