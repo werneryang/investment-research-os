@@ -53,10 +53,11 @@ def company_notes(eid, records, prefix='../../'):
 
 
 def write_pages(out: Path, notes, build, root: Path | None = None):
-    def write(page, title, body):
+    def write(page, title, body, parent_href, parent_label):
         dest = out / page / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
-        content = (f'<main class="wrap"><nav class="crumbs"><a href="{"../"*page.count("/")}research.html">全部研究</a> › 研究报告</nav>'
+        content = (f'<main class="wrap"><nav class="crumbs" aria-label="报告导航">'
+                   f'<a href="{e(parent_href)}">← 返回{e(parent_label)}</a></nav>'
                    f'<p class="small muted">中文研究报告 · 公开链接可访问 · 请求不被搜索引擎索引；不是私有存储或访问控制。</p>{body}</main>')
         with use('zh', {}, set()):
             dest.write_text(shell(title, content, build, page=page, noindex=True, chinese_only=True), encoding='utf-8')
@@ -64,7 +65,8 @@ def write_pages(out: Path, notes, build, root: Path | None = None):
     md = parser()
     for n in notes:
         spec = load_spec(root, n) if root is not None else None
-        write(n['href'], n['title'], f'<p>{e(n["company"])} · {e(n["date"])}</p><article class="research-note">{render_body(md, n["body"], spec)}</article>')
+        body = f'<p>{e(n["company"])} · {e(n["date"])}</p><article class="research-note">{render_body(md, n["body"], spec)}</article>'
+        write(n['href'], n['title'], body, '../', '当日报告')
         groups.setdefault(f'notes/companies/{n["company"]}/{n["date"]}/', []).append(n)
         groups.setdefault(f'notes/companies/{n["company"]}/', []).append(n)
     groups['notes/'] = list(notes)
@@ -72,7 +74,13 @@ def write_pages(out: Path, notes, build, root: Path | None = None):
         rows = sorted(rows, key=lambda n:(n['date'],n['id']), reverse=True)
         depth = page.count('/')
         body = '<h1>研究报告</h1><ul>' + ''.join(f'<li>{e(n["company"])} · {e(n["date"])} · <a href="{"../"*depth}{e(n["href"])}">{e(n["title"])}</a></li>' for n in rows) + '</ul>'
-        write(page, '研究报告', body)
+        if depth == 4:
+            parent_href, parent_label = '../', '公司报告目录'
+        elif depth == 3:
+            parent_href, parent_label = '../../', '报告总目录'
+        else:
+            parent_href, parent_label = '../research.html', '全部研究'
+        write(page, '研究报告', body, parent_href, parent_label)
 
 
 def company_directory(records):

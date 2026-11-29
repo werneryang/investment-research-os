@@ -98,8 +98,9 @@ def test_build_site_from_runs(loaded):
     assert f'{latest["run_id"]}/chart.json"' in study
     assert f'{latest["run_id"]}/chart.en.json"' in (site / "en" / "studies" / "ust_curve_test" / "index.html").read_text(encoding="utf-8")
     report = (run_dir / "report.html").read_text(encoding="utf-8")
-    assert '<a href="../../index.html">' in report and "10Y − 2Y" in report and "a {" in report
-    assert (site / "latest" / "ust_curve_test" / "report.html").exists()
+    parent_link = '<a href="../../studies/ust_curve_test/">← 返回研究详情</a>'
+    assert parent_link in report and "10Y − 2Y" in report and "a {" in report
+    assert parent_link in (site / "latest" / "ust_curve_test" / "report.html").read_text()
     # 旧的历史页地址转到研究页的历史部分
     assert "studies/ust_curve_test/#history" in (site / "history" / "ust_curve_test.html").read_text()
 
