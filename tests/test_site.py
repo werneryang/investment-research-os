@@ -77,7 +77,7 @@ def test_build_site_from_runs(loaded):
     assert page.count('data-filter="object"') == 7 and page.count('data-filter="question"') == 11
     assert '尚未分类' in page and '研究目录' in page
     assert '10 年期收益率由 3.95% 升至 4.05%' in page
-    assert '<a href="https://werneryang.github.io/">← 返回项目导航</a>' in page
+    assert '<a href="https://werneryang.github.io/">← 返回项目导航</a>' in home
     english_home = (site / "en" / "index.html").read_text(encoding="utf-8")
     assert '<a href="https://werneryang.github.io/en/">← Back to project directory</a>' in english_home
     assert 'href="studies/ust_curve_test/"' in page
