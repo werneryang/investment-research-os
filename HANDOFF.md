@@ -2,7 +2,7 @@
 
 按 README「开发流程」约定：开始任务时先读本文件，结束时如有待接手事项再更新。已完成的条目保留结论，方便核对。
 
-更新于 2026-11-28。
+更新于 2026-12-02。
 
 ## 1. FRED 当前版本序列改走官方 API（已完成）
 
@@ -101,6 +101,7 @@
 - [已处理 2026-11-27] 2026-11-27 · capex-boom-credit-transition（方法库 1c2bb95）· 执行实测 · 1873 年铁路回放执行记录已做技术复核（未经人工），通过并有 5 处更正，都不改结论，G33–G38 不受影响；请把方法库 executions 条目的复核状态同步为技术复核 · methodology/records/hist-us-railroad-capex-1873-20261126.yaml 的 technical_review · 处理结果：方法库提交 0988a39 在 executions 条目另加 technical_review（pass_with_corrections），review 仍为 pending，等用户复核
 - [已处理 2026-12-02] 2026-11-27 · capex-boom-credit-transition（方法库 1c2bb95）· 执行实测 · 1873 年回放记录追加两节：CFC 页面原图核对（违约分母是约 20 亿而非 30 亿，1873-09 至 1876-01 有违约的铁路债约占 39%、仍未解决约 26½%，原记录自算的 26.1%、17.8% 作废）；补上 Sprague（1910）纽约清算所周报（危机前后准备金率与贷存比）。G33–G38 不受影响；若方法库的执行条目引用了违约占比，请按此更正 · methodology/records/hist-us-railroad-capex-1873-20261126.yaml 的 technical_review_addendum、supplement_sprague · 处理结果：方法库提交 a36a976 在走查和执行条目记下补记；方法库未引用作废比例，G33–G38 不变
 - [已处理 2026-11-28] 2026-11-28 · option-expression-instrument-choice（方法库 f1251e1）· 第 3、5 步 · 缺口 G41 的两问已实测：剩余时间低（含持有到期）时，实际涨幅在 0 与“卖腿上方 0–0.4σ”之间价差优于单买 Call，以上单买 Call 更好，剩余时间充足时价差没有优势；“权利金太贵”可量为回本所需的“预期幅度 ÷ 隐含幅度”，持有到期约 0.4σ（平值 Call 价格的定价恒等式，数据吻合），IV/RV 与 IV 分位分组没有改变结构间的比较；样本偏弱、重叠，只有约 4 个月 · methodology/records/ib-us-option-call-vs-spread-20261128.yaml · 处理结果：方法库登记为 G40、G41 的执行命中，执行发现写进卡的待补充，复核待用户
+- [未处理] 2026-12-02 · scenario-analysis、sensitivity-rating-breakpoint、expectations-revision、multiple-value-driver-chain（方法库 0988a39）· 执行实测 · GOOGL 搜索预期计算记录（G07、G16、G19、G22、G39 反馈的来源，见方法库 tests/gaps.md 2026-11-27 条）已做技术复核（未经人工），通过并有 1 处出处更正（6 月 1 日的 CapEx 版本应引 6-01 的 FWP，链接的演示页 6-03 才发布），不改数字，反馈不受影响；方法库没有这次执行的 executions 条目，有的话请把复核状态同步为技术复核 · `methodology/records/sec-googl-search-expectations-20261127.md`
 
 ## 8. NVIDIA FY27 Q3 季度研究：FCF 口径适配（已上线）
 
@@ -198,3 +199,11 @@
 - 数据是用户自己的 IB 期权链与日线（legosmos，经共享盘只读），按第 5 项的先例只在本机：`.env` 里 `IROS_LEGOSMOS_OPTION_CHAIN`、`IROS_LEGOSMOS_DAILY_BARS`，缓存、分档收益表和输入清单在 `data/option_structure_compare/`（不入库）。公开记录只留以隐含幅度为单位的门槛比值和定性结论；受保护区段 2026-05-04 至 07-28 拒读。
 - 结论见「给方法库」2026-11-28 条。未做：技术复核（最好另开会话）；虚值买腿、看跌、方差互换口径；离场参数（属下游执行）。
 - 待办：样本再积累几个月（尤其有上涨段）后用 `--offline` 以外的完整运行重跑，看交叉点和回本线是否稳定；新数据的运行另写 `rerun_supplementary`。
+
+## 16. GOOGL 搜索预期计算记录（技术复核已完成，2026-12-02）
+
+- 记录 `methodology/records/sec-googl-search-expectations-20261127.md`：company-dossiers 结果 GOOGL-20261127-search-expectations 的 STEP2 计算记录（其 `downstream_runs` 指向本文件），2026-11-27 写成后一直未提交，2026-12-02 复核后入库。对应的公开报告已在 `notes/companies/GOOGL/2026-11-27/`，报告不引用本记录。
+- 技术复核（未经人工）写在记录第 8 节：7 份固定输入哈希一致；手工录入的 SEC 数字、两次 8-K 接受时间、三篇产品博文发布时间逐个回原文对上；全部算术用分数独立重算，逐位一致。更正 1 处：6 月 1 日的 CapEx 版本链接的是 6-03 发布的演示页，6-01 收盘后的依据是当天的 FWP（0001193125-26-251733）；数字不变。
+- 未核：电话会内容（CFO、CBO 的说法，4-29、7-22、10-28 三个 CapEx 版本），没读逐字稿；§4 两家数据商的覆盖与价格说明。STEP4 独立复核仍不由本记录声明。
+- 待用户决定：要不要读 Q2、Q3 电话会逐字稿来补上电话会内容（第 7 项提到逐字稿使用条款未核清）。
+- 回看：2026Q4（2027 年 2 月初）和 2027Q1 财报后，按记录第 6 节预先写好的条件对照实际值，另写一份记录，不改本记录。
