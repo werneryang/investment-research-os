@@ -1,0 +1,161 @@
+{
+  "run_id": "us_refining_utilization_2025-20261204T005215Z-fef1d6df",
+  "study_id": "us_refining_utilization_2025",
+  "study_path": "config/studies/us_refining_utilization_2025.yaml",
+  "study_config": {
+    "study_id": "us_refining_utilization_2025",
+    "title": "美国炼油周度总投入、产能与利用率（2025 年）",
+    "question": "2025 年美国炼厂每周的总投入、可运行产能与官方利用率是否齐全、同口径？ 按公布精度复算的利用率是否与官方值相容？全年处理量与产能的关系如何？",
+    "result_type": "descriptive",
+    "branch": "refining_throughput",
+    "scope": {
+      "market": "US",
+      "activity": "petroleum_refining",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "frequency": "weekly",
+      "vintage_policy": "latest",
+      "evaluated_at": "2026-12-04T00:52:15+00:00",
+      "data_checked_at": {
+        "eia_refinery_gross_inputs": "2026-12-04T00:52:03+00:00",
+        "eia_refinery_operable_capacity": "2026-12-04T00:52:03+00:00",
+        "eia_refinery_utilization": "2026-12-04T00:52:04+00:00"
+      }
+    },
+    "data": {
+      "inputs": "eia_refinery_gross_inputs",
+      "capacity": "eia_refinery_operable_capacity",
+      "utilization": "eia_refinery_utilization"
+    },
+    "method": {},
+    "benchmark": "EIA 公布的周度利用率（WPULEUS3）",
+    "evaluation": [
+      "预期周全部有三个有效数值，缺失周不插值",
+      "复算利用率与公布值在舍入区间内相容",
+      "固定数据版本可重现（iros verify）"
+    ],
+    "limitations": [
+      "周度数据为 Weekly Petroleum Status Report 的估计，与月度、年度定稿可能不同；只使用当前修订版本",
+      "美国全国合计，不区分地区（PADD）、炼厂或公司",
+      "总投入（Gross Inputs）包含原油以外的投入，不等于原油加工量",
+      "描述历史，不是需求、产量或利润预测"
+    ]
+  },
+  "study_config_hash": "88faaf488f10f6ea3f25fff63a98f0379d6fd515c5e29b6754a01207a4b7b2b9",
+  "started_at": "2026-12-04T00:52:15+00:00",
+  "code": {
+    "package_version": "0.1.0",
+    "source_hash": "a49ebd5eb9d4f4dc84d551e771de345f3b85d890de9a97d073828d3234d661f4",
+    "git_commit": "aadc15c8a1b10ed0587d73c36c2f118df007dc20",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.0",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.3"
+  },
+  "pins": {},
+  "status": "success",
+  "inputs": [
+    {
+      "role": "inputs",
+      "used": true,
+      "dataset_id": "eia_refinery_gross_inputs",
+      "version_id": "v20261204T005203Z-1f1190aa",
+      "content_hash": "1f1190aa1becda6d6f69ae02841a0316129b4bdc5ca83e83ded73a5bd25ab0a1",
+      "source_status": "use_verified",
+      "use": "descriptive",
+      "use_scope": {
+        "status": "in_scope",
+        "uncovered": [],
+        "verified_ranges": [
+          [
+            "2025-01-01",
+            "2025-12-31"
+          ]
+        ],
+        "record_dates": [
+          "2026-10-29"
+        ]
+      }
+    },
+    {
+      "role": "capacity",
+      "used": true,
+      "dataset_id": "eia_refinery_operable_capacity",
+      "version_id": "v20261204T005203Z-2ef9ed95",
+      "content_hash": "2ef9ed959f2b8b4d09ff6513542b0b2e66095ab93ac2eb303bce19a7c9213f82",
+      "source_status": "use_verified",
+      "use": "descriptive",
+      "use_scope": {
+        "status": "in_scope",
+        "uncovered": [],
+        "verified_ranges": [
+          [
+            "2025-01-01",
+            "2025-12-31"
+          ]
+        ],
+        "record_dates": [
+          "2026-10-29"
+        ]
+      }
+    },
+    {
+      "role": "utilization",
+      "used": true,
+      "dataset_id": "eia_refinery_utilization",
+      "version_id": "v20261204T005204Z-6d9342a1",
+      "content_hash": "6d9342a1448c8eab3419ce8fcf521b8a7cee2bdeb09ec9d9084d98e21235680d",
+      "source_status": "use_verified",
+      "use": "descriptive",
+      "use_scope": {
+        "status": "in_scope",
+        "uncovered": [],
+        "verified_ranges": [
+          [
+            "2025-01-01",
+            "2025-12-31"
+          ],
+          [
+            "2016-01-01",
+            "2025-12-31"
+          ]
+        ],
+        "record_dates": [
+          "2026-10-29",
+          "2026-10-30"
+        ]
+      }
+    }
+  ],
+  "result_hash": "e62b56f2fdd1b6d3d91a9eb727240668f41f216cbe76904c08c0a20a1c4911da",
+  "warnings": [],
+  "unsupported": [],
+  "outputs": [
+    {
+      "path": "runs/us_refining_utilization_2025-20261204T005215Z-fef1d6df/result.json",
+      "sha256": "2e864b09abc23affb6a3e1006f6a65bed87f1fb19f1a81e1568bcd7a1e4429ea"
+    },
+    {
+      "path": "reports/us_refining_utilization_2025/us_refining_utilization_2025-20261204T005215Z-fef1d6df/report.md",
+      "sha256": "bd9a32471a1085f0ec36f69128b9c6417fe0b1dd33e9b8bd29c68456972fc083"
+    },
+    {
+      "path": "reports/us_refining_utilization_2025/us_refining_utilization_2025-20261204T005215Z-fef1d6df/report.html",
+      "sha256": "725e8ccbad77fd31969927e8e5eefc0676188819eb58cf979f16b3c6cb50ba33"
+    },
+    {
+      "path": "reports/us_refining_utilization_2025/us_refining_utilization_2025-20261204T005215Z-fef1d6df/figures/refining_inputs_capacity.png",
+      "sha256": "918eaca4eaeef2d8a4b1bfe03863b87cd2efe19043f8179ba857af1801d39451"
+    },
+    {
+      "path": "reports/us_refining_utilization_2025/us_refining_utilization_2025-20261204T005215Z-fef1d6df/figures/refining_utilization_check.png",
+      "sha256": "2425de4d80e407488e8ad477da208b033eff3b21839ea77982c5257520796c37"
+    }
+  ],
+  "finished_at": "2026-12-04T00:52:16+00:00"
+}

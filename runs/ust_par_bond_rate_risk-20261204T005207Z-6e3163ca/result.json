@@ -1,0 +1,1037 @@
+{
+  "study_id": "ust_par_bond_rate_risk",
+  "title": "假设平价国债的利率敏感性情景",
+  "question": "以最近一个交易日的美国国债票面收益率构造假设平价债券，收益率平移时价格如何变化？ 久期与久期 + 凸性近似相对完整重新定价的误差有多大？",
+  "result_type": "simulation",
+  "branch": "par_bond_scenarios",
+  "scope": {
+    "market": "US",
+    "currency": "USD",
+    "start": "2026-11-20",
+    "end": "2026-12-04",
+    "frequency": "daily",
+    "vintage_policy": "latest",
+    "relative_dates": {
+      "start": "today-14d",
+      "end": "today"
+    },
+    "evaluated_at": "2026-12-04T00:52:07+00:00",
+    "data_checked_at": {
+      "ust_par_yield_curve": "2026-12-04T00:51:47+00:00"
+    }
+  },
+  "data_cutoff": "2026-12-03",
+  "methods": {
+    "description": "以基准日各期限票面收益率为票息与到期收益率构造假设平价债券（每年 2 次付息、估值日为付息日、无应计利息）；对债券自身收益率施加平移冲击，比较完整重新定价与修正久期、久期 + 凸性近似。",
+    "benchmark": "完整重新定价（按冲击后收益率贴现全部现金流）",
+    "parameters": {
+      "tenors": [
+        "2Y",
+        "5Y",
+        "10Y",
+        "30Y"
+      ],
+      "coupon_frequency": 2,
+      "shocks_bp": [
+        -200,
+        -100,
+        -50,
+        -25,
+        25,
+        50,
+        100,
+        200
+      ],
+      "finite_difference_bp": 1
+    },
+    "availability_rule": "观测日次日 0 点（来源时区）"
+  },
+  "inputs": [
+    {
+      "role": "curve",
+      "dataset_id": "ust_par_yield_curve",
+      "version_id": "v20261204T005133Z-c616ecff",
+      "content_hash": "c616ecff46d5d6e891b25e9ad3057415b630165e64a138255dcf7cc120d47407",
+      "source_id": "ust_treasury",
+      "source_status": "access_verified"
+    }
+  ],
+  "results": {
+    "base_date": "2026-12-03",
+    "bonds": {
+      "2Y": {
+        "years": 2.0,
+        "yield": 0.048600000000000004,
+        "yield_pct": 4.86,
+        "coupon_pct": 4.86,
+        "price": 100.00000000000001,
+        "macaulay_duration": 1.9299483792974337,
+        "modified_duration": 1.8841632132162782,
+        "convexity": 4.543463934300047,
+        "dv01": 0.018841632132162788
+      },
+      "5Y": {
+        "years": 5.0,
+        "yield": 0.0492,
+        "yield_pct": 4.92,
+        "coupon_pct": 4.92,
+        "price": 100.00000000000004,
+        "macaulay_duration": 4.492963997588089,
+        "modified_duration": 4.385090764774633,
+        "convexity": 22.681717780115182,
+        "dv01": 0.043850907647746344
+      },
+      "10Y": {
+        "years": 10.0,
+        "yield": 0.0508,
+        "yield_pct": 5.08,
+        "coupon_pct": 5.08,
+        "price": 99.99999999999987,
+        "macaulay_duration": 7.962446699401763,
+        "modified_duration": 7.765210356350461,
+        "convexity": 73.22564193991512,
+        "dv01": 0.07765210356350452
+      },
+      "30Y": {
+        "years": 30.0,
+        "yield": 0.0542,
+        "yield_pct": 5.42,
+        "coupon_pct": 5.42,
+        "price": 100.00000000000028,
+        "macaulay_duration": 15.14084491872977,
+        "modified_duration": 14.741354219384451,
+        "convexity": 327.3030353238619,
+        "dv01": 0.14741354219384495
+      }
+    },
+    "scenarios": {
+      "2Y": [
+        {
+          "shock_bp": -200.0,
+          "full_pct": 3.8609897452367203,
+          "duration_pct": 3.7683264264325564,
+          "duration_convexity_pct": 3.8591957051185575,
+          "duration_error_pp": -0.0926633188041639,
+          "duration_convexity_error_pp": -0.0017940401181628651
+        },
+        {
+          "shock_bp": -100.0,
+          "full_pct": 1.9071028670198054,
+          "duration_pct": 1.8841632132162782,
+          "duration_convexity_pct": 1.9068805328877785,
+          "duration_error_pp": -0.022939653803527138,
+          "duration_convexity_error_pp": -0.00022233413202688013
+        },
+        {
+          "shock_bp": -50.0,
+          "full_pct": 0.9477886096434851,
+          "duration_pct": 0.9420816066081391,
+          "duration_convexity_pct": 0.9477609365260141,
+          "duration_error_pp": -0.005707003035345992,
+          "duration_convexity_error_pp": -2.7673117470983222e-05
+        },
+        {
+          "shock_bp": -25.0,
+          "full_pct": 0.47246408755101665,
+          "duration_pct": 0.47104080330406956,
+          "duration_convexity_pct": 0.4724606357835383,
+          "duration_error_pp": -0.0014232842469470985,
+          "duration_convexity_error_pp": -3.4517674783463015e-06
+        },
+        {
+          "shock_bp": 25.0,
+          "full_pct": -0.46962440793371085,
+          "duration_pct": -0.47104080330406956,
+          "duration_convexity_pct": -0.46962097082460075,
+          "duration_error_pp": -0.0014163953703587029,
+          "duration_convexity_error_pp": 3.4371091101048634e-06
+        },
+        {
+          "shock_bp": 50.0,
+          "full_pct": -0.9364297152709145,
+          "duration_pct": -0.9420816066081391,
+          "duration_convexity_pct": -0.936402276690264,
+          "duration_error_pp": -0.005651891337224657,
+          "duration_convexity_error_pp": 2.7438580650462896e-05
+        },
+        {
+          "shock_bp": 100.0,
+          "full_pct": -1.8616644749271716,
+          "duration_pct": -1.8841632132162782,
+          "duration_convexity_pct": -1.861445893544778,
+          "duration_error_pp": -0.022498738289106646,
+          "duration_convexity_error_pp": 0.00021858138239361224
+        },
+        {
+          "shock_bp": 200.0,
+          "full_pct": -3.6791911336087724,
+          "duration_pct": -3.7683264264325564,
+          "duration_convexity_pct": -3.6774571477465554,
+          "duration_error_pp": -0.08913529282378407,
+          "duration_convexity_error_pp": 0.001733985862216958
+        }
+      ],
+      "5Y": [
+        {
+          "shock_bp": -200.0,
+          "full_pct": 9.24175777523506,
+          "duration_pct": 8.770181529549266,
+          "duration_convexity_pct": 9.22381588515157,
+          "duration_error_pp": -0.47157624568579415,
+          "duration_convexity_error_pp": -0.01794189008349001
+        },
+        {
+          "shock_bp": -100.0,
+          "full_pct": 4.500706590059611,
+          "duration_pct": 4.385090764774633,
+          "duration_convexity_pct": 4.498499353675209,
+          "duration_error_pp": -0.11561582528497816,
+          "duration_convexity_error_pp": -0.0022072363844021226
+        },
+        {
+          "shock_bp": -50.0,
+          "full_pct": 2.2211712606321266,
+          "duration_pct": 2.1925453823873164,
+          "duration_convexity_pct": 2.2208975296124605,
+          "duration_error_pp": -0.02862587824481011,
+          "duration_convexity_error_pp": -0.00027373101966610136
+        },
+        {
+          "shock_bp": -25.0,
+          "full_pct": 1.103394809914815,
+          "duration_pct": 1.0962726911936582,
+          "duration_convexity_pct": 1.1033607279999442,
+          "duration_error_pp": -0.007122118721156756,
+          "duration_convexity_error_pp": -3.408191487075385e-05
+        },
+        {
+          "shock_bp": 25.0,
+          "full_pct": -1.089218470101272,
+          "duration_pct": -1.0962726911936582,
+          "duration_convexity_pct": -1.0891846543873722,
+          "duration_error_pp": -0.0070542210923862925,
+          "duration_convexity_error_pp": 3.381571389970972e-05
+        },
+        {
+          "shock_bp": 50.0,
+          "full_pct": -2.164462706834658,
+          "duration_pct": -2.1925453823873164,
+          "duration_convexity_pct": -2.1641932351621724,
+          "duration_error_pp": -0.028082675552658642,
+          "duration_convexity_error_pp": 0.0002694716724853663
+        },
+        {
+          "shock_bp": 100.0,
+          "full_pct": -4.273821254291066,
+          "duration_pct": -4.385090764774633,
+          "duration_convexity_pct": -4.271682175874057,
+          "duration_error_pp": -0.11126951048356659,
+          "duration_convexity_error_pp": 0.0021390784170094435
+        },
+        {
+          "shock_bp": 200.0,
+          "full_pct": -8.333397997923598,
+          "duration_pct": -8.770181529549266,
+          "duration_convexity_pct": -8.316547173946963,
+          "duration_error_pp": -0.4367835316256681,
+          "duration_convexity_error_pp": 0.016850823976634288
+        }
+      ],
+      "10Y": [
+        {
+          "shock_bp": -200.0,
+          "full_pct": 17.10113117445442,
+          "duration_pct": 15.53042071270092,
+          "duration_convexity_pct": 16.994933551499223,
+          "duration_error_pp": -1.5707104617534995,
+          "duration_convexity_error_pp": -0.10619762295519664
+        },
+        {
+          "shock_bp": -100.0,
+          "full_pct": 8.144245146967034,
+          "duration_pct": 7.76521035635046,
+          "duration_convexity_pct": 8.131338566050037,
+          "duration_error_pp": -0.37903479061657386,
+          "duration_convexity_error_pp": -0.012906580916997257
+        },
+        {
+          "shock_bp": -50.0,
+          "full_pct": 3.9757283407477972,
+          "duration_pct": 3.88260517817523,
+          "duration_convexity_pct": 3.974137230600124,
+          "duration_error_pp": -0.09312316257256725,
+          "duration_convexity_error_pp": -0.0015911101476731027
+        },
+        {
+          "shock_bp": -25.0,
+          "full_pct": 1.9643831266616285,
+          "duration_pct": 1.941302589087615,
+          "duration_convexity_pct": 1.9641856021938384,
+          "duration_error_pp": -0.023080537574013515,
+          "duration_convexity_error_pp": -0.00019752446779008892
+        },
+        {
+          "shock_bp": 25.0,
+          "full_pct": -1.9186144186098542,
+          "duration_pct": -1.941302589087615,
+          "duration_convexity_pct": -1.9184195759813918,
+          "duration_error_pp": -0.02268817047776084,
+          "duration_convexity_error_pp": 0.0001948426284623661
+        },
+        {
+          "shock_bp": 50.0,
+          "full_pct": -3.792621322756007,
+          "duration_pct": -3.88260517817523,
+          "duration_convexity_pct": -3.7910731257503363,
+          "duration_error_pp": -0.08998385541922316,
+          "duration_convexity_error_pp": 0.0015481970056705485
+        },
+        {
+          "shock_bp": 100.0,
+          "full_pct": -7.411301879294907,
+          "duration_pct": -7.76521035635046,
+          "duration_convexity_pct": -7.399082146650884,
+          "duration_error_pp": -0.35390847705555295,
+          "duration_convexity_error_pp": 0.012219732644022763
+        },
+        {
+          "shock_bp": 200.0,
+          "full_pct": -14.161100675325821,
+          "duration_pct": -15.53042071270092,
+          "duration_convexity_pct": -14.065907873902619,
+          "duration_error_pp": -1.3693200373750987,
+          "duration_convexity_error_pp": 0.09519280142320241
+        }
+      ],
+      "30Y": [
+        {
+          "shock_bp": -200.0,
+          "full_pct": 37.33565481536003,
+          "duration_pct": 29.482708438768903,
+          "duration_convexity_pct": 36.02876914524614,
+          "duration_error_pp": -7.852946376591127,
+          "duration_convexity_error_pp": -1.3068856701138927
+        },
+        {
+          "shock_bp": -100.0,
+          "full_pct": 16.52942423613142,
+          "duration_pct": 14.741354219384451,
+          "duration_convexity_pct": 16.37786939600376,
+          "duration_error_pp": -1.7880700167469676,
+          "duration_convexity_error_pp": -0.15155484012765896
+        },
+        {
+          "shock_bp": -50.0,
+          "full_pct": 7.798077175909279,
+          "duration_pct": 7.370677109692226,
+          "duration_convexity_pct": 7.779805903847052,
+          "duration_error_pp": -0.4274000662170536,
+          "duration_convexity_error_pp": -0.01827127206222734
+        },
+        {
+          "shock_bp": -25.0,
+          "full_pct": 3.789864442350277,
+          "duration_pct": 3.685338554846113,
+          "duration_convexity_pct": 3.78762075338482,
+          "duration_error_pp": -0.10452588750416414,
+          "duration_convexity_error_pp": -0.0022436889654571246
+        },
+        {
+          "shock_bp": 25.0,
+          "full_pct": -3.5852230723869893,
+          "duration_pct": -3.685338554846113,
+          "duration_convexity_pct": -3.5830563563074054,
+          "duration_error_pp": -0.1001154824591235,
+          "duration_convexity_error_pp": 0.0021667160795839635
+        },
+        {
+          "shock_bp": 50.0,
+          "full_pct": -6.978587338885722,
+          "duration_pct": -7.370677109692226,
+          "duration_convexity_pct": -6.9615483155373985,
+          "duration_error_pp": -0.3920897708065034,
+          "duration_convexity_error_pp": 0.017039023348323745
+        },
+        {
+          "shock_bp": 100.0,
+          "full_pct": -13.23663414911792,
+          "duration_pct": -14.741354219384451,
+          "duration_convexity_pct": -13.104839042765141,
+          "duration_error_pp": -1.504720070266531,
+          "duration_convexity_error_pp": 0.13179510635277936
+        },
+        {
+          "shock_bp": 200.0,
+          "full_pct": -23.9245587657406,
+          "duration_pct": -29.482708438768903,
+          "duration_convexity_pct": -22.936647732291664,
+          "duration_error_pp": -5.5581496730283035,
+          "duration_convexity_error_pp": 0.9879110334489347
+        }
+      ]
+    },
+    "worst_duration_convexity_error": {
+      "2Y": {
+        "shock_bp": -200.0,
+        "full_pct": 3.8609897452367203,
+        "duration_pct": 3.7683264264325564,
+        "duration_convexity_pct": 3.8591957051185575,
+        "duration_error_pp": -0.0926633188041639,
+        "duration_convexity_error_pp": -0.0017940401181628651
+      },
+      "5Y": {
+        "shock_bp": -200.0,
+        "full_pct": 9.24175777523506,
+        "duration_pct": 8.770181529549266,
+        "duration_convexity_pct": 9.22381588515157,
+        "duration_error_pp": -0.47157624568579415,
+        "duration_convexity_error_pp": -0.01794189008349001
+      },
+      "10Y": {
+        "shock_bp": -200.0,
+        "full_pct": 17.10113117445442,
+        "duration_pct": 15.53042071270092,
+        "duration_convexity_pct": 16.994933551499223,
+        "duration_error_pp": -1.5707104617534995,
+        "duration_convexity_error_pp": -0.10619762295519664
+      },
+      "30Y": {
+        "shock_bp": -200.0,
+        "full_pct": 37.33565481536003,
+        "duration_pct": 29.482708438768903,
+        "duration_convexity_pct": 36.02876914524614,
+        "duration_error_pp": -7.852946376591127,
+        "duration_convexity_error_pp": -1.3068856701138927
+      }
+    }
+  },
+  "coverage": {
+    "base_date": "2026-12-03",
+    "window_end": "2026-12-04",
+    "days_before_window_end": 1,
+    "tenors_requested": [
+      "2Y",
+      "5Y",
+      "10Y",
+      "30Y"
+    ],
+    "tenors_used": [
+      "2Y",
+      "5Y",
+      "10Y",
+      "30Y"
+    ],
+    "curve_days_in_window": 9
+  },
+  "unsupported": [],
+  "limitations": [
+    "假设债券：票息等于基准日票面收益率、恰在付息日估值、无应计利息；不是任何真实国债或债券基金（如 TLT）的风险",
+    "冲击施加在每只债券自身的收益率上（平移），不是对整条曲线的一致重定价；票面收益率不等于零息利率",
+    "冲击幅度是假设情景，不代表概率或预测",
+    "只计算价格变化，不含持有期票息收入、再投资与融资成本"
+  ],
+  "validation": {
+    "closed_form_checks": {
+      "status": "pass",
+      "checked": 16,
+      "failures": [],
+      "rows": [
+        {
+          "tenor": "2Y",
+          "check": "par_price",
+          "value": 100.00000000000001,
+          "reference": 100.0,
+          "pass": true
+        },
+        {
+          "tenor": "2Y",
+          "check": "duration_closed_form",
+          "value": 1.8841632132162782,
+          "reference": 1.8841632132162762,
+          "pass": true
+        },
+        {
+          "tenor": "2Y",
+          "check": "effective_duration",
+          "value": 1.8841632132162782,
+          "reference": 1.8841632352597055,
+          "pass": true
+        },
+        {
+          "tenor": "2Y",
+          "check": "effective_convexity",
+          "value": 4.543463934300047,
+          "reference": 4.543463859363327,
+          "pass": true
+        },
+        {
+          "tenor": "5Y",
+          "check": "par_price",
+          "value": 100.00000000000004,
+          "reference": 100.0,
+          "pass": true
+        },
+        {
+          "tenor": "5Y",
+          "check": "duration_closed_form",
+          "value": 4.385090764774633,
+          "reference": 4.385090764774626,
+          "pass": true
+        },
+        {
+          "tenor": "5Y",
+          "check": "effective_duration",
+          "value": 4.385090764774633,
+          "reference": 4.385090982043491,
+          "pass": true
+        },
+        {
+          "tenor": "5Y",
+          "check": "effective_convexity",
+          "value": 22.681717780115182,
+          "reference": 22.681718263584102,
+          "pass": true
+        },
+        {
+          "tenor": "10Y",
+          "check": "par_price",
+          "value": 99.99999999999987,
+          "reference": 100.0,
+          "pass": true
+        },
+        {
+          "tenor": "10Y",
+          "check": "duration_closed_form",
+          "value": 7.765210356350461,
+          "reference": 7.765210356350484,
+          "pass": true
+        },
+        {
+          "tenor": "10Y",
+          "check": "effective_duration",
+          "value": 7.765210356350461,
+          "reference": 7.765211611874898,
+          "pass": true
+        },
+        {
+          "tenor": "10Y",
+          "check": "effective_convexity",
+          "value": 73.22564193991512,
+          "reference": 73.22564911760318,
+          "pass": true
+        },
+        {
+          "tenor": "30Y",
+          "check": "par_price",
+          "value": 100.00000000000028,
+          "reference": 100.0,
+          "pass": true
+        },
+        {
+          "tenor": "30Y",
+          "check": "duration_closed_form",
+          "value": 14.741354219384451,
+          "reference": 14.74135421938441,
+          "pass": true
+        },
+        {
+          "tenor": "30Y",
+          "check": "effective_duration",
+          "value": 14.741354219384451,
+          "reference": 14.741368329078552,
+          "pass": true
+        },
+        {
+          "tenor": "30Y",
+          "check": "effective_convexity",
+          "value": 327.3030353238619,
+          "reference": 327.303231699715,
+          "pass": true
+        }
+      ],
+      "tolerances": {
+        "par_price_abs": 1e-08,
+        "duration_closed_form_rel": 1e-09,
+        "effective_rel": 0.0001,
+        "finite_difference_step": 0.0001
+      }
+    },
+    "raw_spot_check": {
+      "status": "pass",
+      "checked": 12,
+      "failures": [],
+      "samples": [
+        {
+          "series_id": "UST_PAR_10Y",
+          "date": "2024-01-02",
+          "normalized": 3.95,
+          "raw": "3.95"
+        },
+        {
+          "series_id": "UST_PAR_30Y",
+          "date": "2024-04-11",
+          "normalized": 4.65,
+          "raw": "4.65"
+        },
+        {
+          "series_id": "UST_PAR_10Y",
+          "date": "2024-07-23",
+          "normalized": 4.25,
+          "raw": "4.25"
+        },
+        {
+          "series_id": "UST_PAR_30Y",
+          "date": "2024-10-30",
+          "normalized": 4.49,
+          "raw": "4.49"
+        },
+        {
+          "series_id": "UST_PAR_10Y",
+          "date": "2025-02-12",
+          "normalized": 4.62,
+          "raw": "4.62"
+        },
+        {
+          "series_id": "UST_PAR_4M",
+          "date": "2025-05-15",
+          "normalized": 4.43,
+          "raw": "4.43"
+        },
+        {
+          "series_id": "UST_PAR_20Y",
+          "date": "2025-08-19",
+          "normalized": 4.89,
+          "raw": "4.89"
+        },
+        {
+          "series_id": "UST_PAR_5Y",
+          "date": "2025-11-20",
+          "normalized": 3.68,
+          "raw": "3.68"
+        },
+        {
+          "series_id": "UST_PAR_2M",
+          "date": "2026-02-26",
+          "normalized": 3.75,
+          "raw": "3.75"
+        },
+        {
+          "series_id": "UST_PAR_6M",
+          "date": "2026-05-28",
+          "normalized": 3.79,
+          "raw": "3.79"
+        },
+        {
+          "series_id": "UST_PAR_2Y",
+          "date": "2026-08-31",
+          "normalized": 4.34,
+          "raw": "4.34"
+        },
+        {
+          "series_id": "UST_PAR_7Y",
+          "date": "2026-12-03",
+          "normalized": 4.99,
+          "raw": "4.99"
+        }
+      ]
+    }
+  },
+  "tables": {
+    "bonds": [
+      {
+        "tenor": "2Y",
+        "years": 2.0,
+        "yield": 0.048600000000000004,
+        "yield_pct": 4.86,
+        "coupon_pct": 4.86,
+        "price": 100.00000000000001,
+        "macaulay_duration": 1.9299483792974337,
+        "modified_duration": 1.8841632132162782,
+        "convexity": 4.543463934300047,
+        "dv01": 0.018841632132162788
+      },
+      {
+        "tenor": "5Y",
+        "years": 5.0,
+        "yield": 0.0492,
+        "yield_pct": 4.92,
+        "coupon_pct": 4.92,
+        "price": 100.00000000000004,
+        "macaulay_duration": 4.492963997588089,
+        "modified_duration": 4.385090764774633,
+        "convexity": 22.681717780115182,
+        "dv01": 0.043850907647746344
+      },
+      {
+        "tenor": "10Y",
+        "years": 10.0,
+        "yield": 0.0508,
+        "yield_pct": 5.08,
+        "coupon_pct": 5.08,
+        "price": 99.99999999999987,
+        "macaulay_duration": 7.962446699401763,
+        "modified_duration": 7.765210356350461,
+        "convexity": 73.22564193991512,
+        "dv01": 0.07765210356350452
+      },
+      {
+        "tenor": "30Y",
+        "years": 30.0,
+        "yield": 0.0542,
+        "yield_pct": 5.42,
+        "coupon_pct": 5.42,
+        "price": 100.00000000000028,
+        "macaulay_duration": 15.14084491872977,
+        "modified_duration": 14.741354219384451,
+        "convexity": 327.3030353238619,
+        "dv01": 0.14741354219384495
+      }
+    ],
+    "scenarios": [
+      {
+        "tenor": "2Y",
+        "shock_bp": -200.0,
+        "full_pct": 3.8609897452367203,
+        "duration_pct": 3.7683264264325564,
+        "duration_convexity_pct": 3.8591957051185575,
+        "duration_error_pp": -0.0926633188041639,
+        "duration_convexity_error_pp": -0.0017940401181628651
+      },
+      {
+        "tenor": "2Y",
+        "shock_bp": -100.0,
+        "full_pct": 1.9071028670198054,
+        "duration_pct": 1.8841632132162782,
+        "duration_convexity_pct": 1.9068805328877785,
+        "duration_error_pp": -0.022939653803527138,
+        "duration_convexity_error_pp": -0.00022233413202688013
+      },
+      {
+        "tenor": "2Y",
+        "shock_bp": -50.0,
+        "full_pct": 0.9477886096434851,
+        "duration_pct": 0.9420816066081391,
+        "duration_convexity_pct": 0.9477609365260141,
+        "duration_error_pp": -0.005707003035345992,
+        "duration_convexity_error_pp": -2.7673117470983222e-05
+      },
+      {
+        "tenor": "2Y",
+        "shock_bp": -25.0,
+        "full_pct": 0.47246408755101665,
+        "duration_pct": 0.47104080330406956,
+        "duration_convexity_pct": 0.4724606357835383,
+        "duration_error_pp": -0.0014232842469470985,
+        "duration_convexity_error_pp": -3.4517674783463015e-06
+      },
+      {
+        "tenor": "2Y",
+        "shock_bp": 25.0,
+        "full_pct": -0.46962440793371085,
+        "duration_pct": -0.47104080330406956,
+        "duration_convexity_pct": -0.46962097082460075,
+        "duration_error_pp": -0.0014163953703587029,
+        "duration_convexity_error_pp": 3.4371091101048634e-06
+      },
+      {
+        "tenor": "2Y",
+        "shock_bp": 50.0,
+        "full_pct": -0.9364297152709145,
+        "duration_pct": -0.9420816066081391,
+        "duration_convexity_pct": -0.936402276690264,
+        "duration_error_pp": -0.005651891337224657,
+        "duration_convexity_error_pp": 2.7438580650462896e-05
+      },
+      {
+        "tenor": "2Y",
+        "shock_bp": 100.0,
+        "full_pct": -1.8616644749271716,
+        "duration_pct": -1.8841632132162782,
+        "duration_convexity_pct": -1.861445893544778,
+        "duration_error_pp": -0.022498738289106646,
+        "duration_convexity_error_pp": 0.00021858138239361224
+      },
+      {
+        "tenor": "2Y",
+        "shock_bp": 200.0,
+        "full_pct": -3.6791911336087724,
+        "duration_pct": -3.7683264264325564,
+        "duration_convexity_pct": -3.6774571477465554,
+        "duration_error_pp": -0.08913529282378407,
+        "duration_convexity_error_pp": 0.001733985862216958
+      },
+      {
+        "tenor": "5Y",
+        "shock_bp": -200.0,
+        "full_pct": 9.24175777523506,
+        "duration_pct": 8.770181529549266,
+        "duration_convexity_pct": 9.22381588515157,
+        "duration_error_pp": -0.47157624568579415,
+        "duration_convexity_error_pp": -0.01794189008349001
+      },
+      {
+        "tenor": "5Y",
+        "shock_bp": -100.0,
+        "full_pct": 4.500706590059611,
+        "duration_pct": 4.385090764774633,
+        "duration_convexity_pct": 4.498499353675209,
+        "duration_error_pp": -0.11561582528497816,
+        "duration_convexity_error_pp": -0.0022072363844021226
+      },
+      {
+        "tenor": "5Y",
+        "shock_bp": -50.0,
+        "full_pct": 2.2211712606321266,
+        "duration_pct": 2.1925453823873164,
+        "duration_convexity_pct": 2.2208975296124605,
+        "duration_error_pp": -0.02862587824481011,
+        "duration_convexity_error_pp": -0.00027373101966610136
+      },
+      {
+        "tenor": "5Y",
+        "shock_bp": -25.0,
+        "full_pct": 1.103394809914815,
+        "duration_pct": 1.0962726911936582,
+        "duration_convexity_pct": 1.1033607279999442,
+        "duration_error_pp": -0.007122118721156756,
+        "duration_convexity_error_pp": -3.408191487075385e-05
+      },
+      {
+        "tenor": "5Y",
+        "shock_bp": 25.0,
+        "full_pct": -1.089218470101272,
+        "duration_pct": -1.0962726911936582,
+        "duration_convexity_pct": -1.0891846543873722,
+        "duration_error_pp": -0.0070542210923862925,
+        "duration_convexity_error_pp": 3.381571389970972e-05
+      },
+      {
+        "tenor": "5Y",
+        "shock_bp": 50.0,
+        "full_pct": -2.164462706834658,
+        "duration_pct": -2.1925453823873164,
+        "duration_convexity_pct": -2.1641932351621724,
+        "duration_error_pp": -0.028082675552658642,
+        "duration_convexity_error_pp": 0.0002694716724853663
+      },
+      {
+        "tenor": "5Y",
+        "shock_bp": 100.0,
+        "full_pct": -4.273821254291066,
+        "duration_pct": -4.385090764774633,
+        "duration_convexity_pct": -4.271682175874057,
+        "duration_error_pp": -0.11126951048356659,
+        "duration_convexity_error_pp": 0.0021390784170094435
+      },
+      {
+        "tenor": "5Y",
+        "shock_bp": 200.0,
+        "full_pct": -8.333397997923598,
+        "duration_pct": -8.770181529549266,
+        "duration_convexity_pct": -8.316547173946963,
+        "duration_error_pp": -0.4367835316256681,
+        "duration_convexity_error_pp": 0.016850823976634288
+      },
+      {
+        "tenor": "10Y",
+        "shock_bp": -200.0,
+        "full_pct": 17.10113117445442,
+        "duration_pct": 15.53042071270092,
+        "duration_convexity_pct": 16.994933551499223,
+        "duration_error_pp": -1.5707104617534995,
+        "duration_convexity_error_pp": -0.10619762295519664
+      },
+      {
+        "tenor": "10Y",
+        "shock_bp": -100.0,
+        "full_pct": 8.144245146967034,
+        "duration_pct": 7.76521035635046,
+        "duration_convexity_pct": 8.131338566050037,
+        "duration_error_pp": -0.37903479061657386,
+        "duration_convexity_error_pp": -0.012906580916997257
+      },
+      {
+        "tenor": "10Y",
+        "shock_bp": -50.0,
+        "full_pct": 3.9757283407477972,
+        "duration_pct": 3.88260517817523,
+        "duration_convexity_pct": 3.974137230600124,
+        "duration_error_pp": -0.09312316257256725,
+        "duration_convexity_error_pp": -0.0015911101476731027
+      },
+      {
+        "tenor": "10Y",
+        "shock_bp": -25.0,
+        "full_pct": 1.9643831266616285,
+        "duration_pct": 1.941302589087615,
+        "duration_convexity_pct": 1.9641856021938384,
+        "duration_error_pp": -0.023080537574013515,
+        "duration_convexity_error_pp": -0.00019752446779008892
+      },
+      {
+        "tenor": "10Y",
+        "shock_bp": 25.0,
+        "full_pct": -1.9186144186098542,
+        "duration_pct": -1.941302589087615,
+        "duration_convexity_pct": -1.9184195759813918,
+        "duration_error_pp": -0.02268817047776084,
+        "duration_convexity_error_pp": 0.0001948426284623661
+      },
+      {
+        "tenor": "10Y",
+        "shock_bp": 50.0,
+        "full_pct": -3.792621322756007,
+        "duration_pct": -3.88260517817523,
+        "duration_convexity_pct": -3.7910731257503363,
+        "duration_error_pp": -0.08998385541922316,
+        "duration_convexity_error_pp": 0.0015481970056705485
+      },
+      {
+        "tenor": "10Y",
+        "shock_bp": 100.0,
+        "full_pct": -7.411301879294907,
+        "duration_pct": -7.76521035635046,
+        "duration_convexity_pct": -7.399082146650884,
+        "duration_error_pp": -0.35390847705555295,
+        "duration_convexity_error_pp": 0.012219732644022763
+      },
+      {
+        "tenor": "10Y",
+        "shock_bp": 200.0,
+        "full_pct": -14.161100675325821,
+        "duration_pct": -15.53042071270092,
+        "duration_convexity_pct": -14.065907873902619,
+        "duration_error_pp": -1.3693200373750987,
+        "duration_convexity_error_pp": 0.09519280142320241
+      },
+      {
+        "tenor": "30Y",
+        "shock_bp": -200.0,
+        "full_pct": 37.33565481536003,
+        "duration_pct": 29.482708438768903,
+        "duration_convexity_pct": 36.02876914524614,
+        "duration_error_pp": -7.852946376591127,
+        "duration_convexity_error_pp": -1.3068856701138927
+      },
+      {
+        "tenor": "30Y",
+        "shock_bp": -100.0,
+        "full_pct": 16.52942423613142,
+        "duration_pct": 14.741354219384451,
+        "duration_convexity_pct": 16.37786939600376,
+        "duration_error_pp": -1.7880700167469676,
+        "duration_convexity_error_pp": -0.15155484012765896
+      },
+      {
+        "tenor": "30Y",
+        "shock_bp": -50.0,
+        "full_pct": 7.798077175909279,
+        "duration_pct": 7.370677109692226,
+        "duration_convexity_pct": 7.779805903847052,
+        "duration_error_pp": -0.4274000662170536,
+        "duration_convexity_error_pp": -0.01827127206222734
+      },
+      {
+        "tenor": "30Y",
+        "shock_bp": -25.0,
+        "full_pct": 3.789864442350277,
+        "duration_pct": 3.685338554846113,
+        "duration_convexity_pct": 3.78762075338482,
+        "duration_error_pp": -0.10452588750416414,
+        "duration_convexity_error_pp": -0.0022436889654571246
+      },
+      {
+        "tenor": "30Y",
+        "shock_bp": 25.0,
+        "full_pct": -3.5852230723869893,
+        "duration_pct": -3.685338554846113,
+        "duration_convexity_pct": -3.5830563563074054,
+        "duration_error_pp": -0.1001154824591235,
+        "duration_convexity_error_pp": 0.0021667160795839635
+      },
+      {
+        "tenor": "30Y",
+        "shock_bp": 50.0,
+        "full_pct": -6.978587338885722,
+        "duration_pct": -7.370677109692226,
+        "duration_convexity_pct": -6.9615483155373985,
+        "duration_error_pp": -0.3920897708065034,
+        "duration_convexity_error_pp": 0.017039023348323745
+      },
+      {
+        "tenor": "30Y",
+        "shock_bp": 100.0,
+        "full_pct": -13.23663414911792,
+        "duration_pct": -14.741354219384451,
+        "duration_convexity_pct": -13.104839042765141,
+        "duration_error_pp": -1.504720070266531,
+        "duration_convexity_error_pp": 0.13179510635277936
+      },
+      {
+        "tenor": "30Y",
+        "shock_bp": 200.0,
+        "full_pct": -23.9245587657406,
+        "duration_pct": -29.482708438768903,
+        "duration_convexity_pct": -22.936647732291664,
+        "duration_error_pp": -5.5581496730283035,
+        "duration_convexity_error_pp": 0.9879110334489347
+      }
+    ]
+  },
+  "interpretation": {
+    "rule_version": "par_bond-findings.v1",
+    "rule_fingerprint": "e3b18941c97ade57",
+    "params": {
+      "error_bands_pp": [
+        0.1,
+        1.0
+      ]
+    },
+    "items": [
+      {
+        "id": "focus_bond",
+        "text": "以 2026-12-03 的票面收益率构造的 10Y 假设平价债券（票息 5.08%）修正久期 7.77 年、凸性 73.2；收益率上升 100 bp 时，完整重新定价的价格变化为 −7.41%，只用久期估计为 −7.77%（误差 −0.35 个百分点），加入凸性后误差为 +0.012 个百分点。",
+        "evidence": {
+          "results.bonds.10Y.modified_duration": 7.765210356350461,
+          "results.bonds.10Y.convexity": 73.22564193991512,
+          "results.scenarios.10Y[+100].full_pct": -7.411301879294907,
+          "results.scenarios.10Y[+100].duration_convexity_error_pp": 0.012219732644022763
+        }
+      },
+      {
+        "id": "durations",
+        "text": "各期限修正久期：2Y 1.88 年，5Y 4.39 年，10Y 7.77 年，30Y 14.74 年；期限越长，久期越大。",
+        "evidence": {
+          "results.bonds.2Y.modified_duration": 1.8841632132162782,
+          "results.bonds.5Y.modified_duration": 4.385090764774633,
+          "results.bonds.10Y.modified_duration": 7.765210356350461,
+          "results.bonds.30Y.modified_duration": 14.741354219384451
+        }
+      },
+      {
+        "id": "duration_understates",
+        "text": "只用久期时，所有期限与冲击下的估计都低于完整重新定价的价格（收益率下降时少算涨幅、上升时多算跌幅），与凸性为正一致。",
+        "evidence": {
+          "results.scenarios[*].duration_error_pp": -0.0014163953703587029
+        }
+      },
+      {
+        "id": "approximation_error",
+        "text": "在最大 ±200 bp 的冲击下，久期 + 凸性近似的最大绝对误差：2Y 0.002，5Y 0.018，10Y 0.106，30Y 1.307 个百分点；期限越长，误差越大。",
+        "evidence": {
+          "results.worst_duration_convexity_error.2Y": 0.0017940401181628651,
+          "results.worst_duration_convexity_error.5Y": 0.01794189008349001,
+          "results.worst_duration_convexity_error.10Y": 0.10619762295519664,
+          "results.worst_duration_convexity_error.30Y": 1.3068856701138927
+        }
+      }
+    ],
+    "state": {
+      "久期 + 凸性近似的最大误差": "≥ 1.0 个百分点",
+      "只用久期的误差方向": "全部低估价格"
+    }
+  },
+  "run_id": "ust_par_bond_rate_risk-20261204T005207Z-6e3163ca",
+  "generated_at": "2026-12-04T00:52:08+00:00",
+  "result_hash": "5ee4bd40efea597bdd27ceb7c2b024fe88c649b93d39437672d2dac70094363a"
+}

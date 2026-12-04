@@ -1,0 +1,279 @@
+{
+  "run_id": "us_refining_throughput_scenarios_2025-20261204T005216Z-725c1329",
+  "study_id": "us_refining_throughput_scenarios_2025",
+  "study_path": "config/studies/us_refining_throughput_scenarios_2025.yaml",
+  "study_config": {
+    "study_id": "us_refining_throughput_scenarios_2025",
+    "title": "美国炼油处理能力情景（2025 年周度基准）",
+    "question": "以 2025 年每周的实际总投入为基准，目标处理量提高 5%–20% 时，在可处理上限为可运行产能一定比例的假设下， 每周会出现多大的机械性处理缺口？",
+    "result_type": "simulation",
+    "branch": "refining_throughput",
+    "scope": {
+      "market": "US",
+      "activity": "petroleum_refining",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "frequency": "weekly",
+      "vintage_policy": "latest",
+      "evaluated_at": "2026-12-04T00:52:16+00:00",
+      "data_checked_at": {
+        "eia_refinery_gross_inputs": "2026-12-04T00:52:03+00:00",
+        "eia_refinery_operable_capacity": "2026-12-04T00:52:03+00:00",
+        "eia_refinery_utilization": "2026-12-04T00:52:04+00:00"
+      }
+    },
+    "data": {
+      "inputs": "eia_refinery_gross_inputs",
+      "capacity": "eia_refinery_operable_capacity",
+      "utilization": "eia_refinery_utilization"
+    },
+    "method": {
+      "reference_window": [
+        "2015-01-01",
+        "2025-12-31"
+      ],
+      "allowed_assumptions": {
+        "kappa": {
+          "range": [
+            0.9,
+            1.0
+          ],
+          "unit": "可处理上限 ÷ 可运行产能（日历日口径）",
+          "rationale": "上限 1.00 即可运行产能本身，日历日产能已计入通常停机，不再另扣；1990 年以来的周度利用率极少超过 100%。 下限 0.90 接近近年周度利用率的平均水平，作为偏紧一端。区间是机械敏感性范围，不是可持续运行上限的估计"
+        }
+      },
+      "scenarios": [
+        {
+          "id": "k100_g05",
+          "g": 0.05,
+          "kappa": 1.0,
+          "label": "上限为可运行产能，处理量提高 5%"
+        },
+        {
+          "id": "k100_g10",
+          "g": 0.1,
+          "kappa": 1.0,
+          "label": "上限为可运行产能，处理量提高 10%"
+        },
+        {
+          "id": "k100_g20",
+          "g": 0.2,
+          "kappa": 1.0,
+          "label": "上限为可运行产能，处理量提高 20%"
+        },
+        {
+          "id": "k095_g05",
+          "g": 0.05,
+          "kappa": 0.95,
+          "label": "上限为可运行产能的 95%，处理量提高 5%"
+        },
+        {
+          "id": "k105_g10",
+          "g": 0.1,
+          "kappa": 1.05,
+          "label": "上限高于可运行产能（不允许）"
+        }
+      ]
+    },
+    "benchmark": "基准情景（g = 0）下每周可处理量等于实际总投入",
+    "evaluation": [
+      "基准统计单元为 A；含假设上限的情景为 B",
+      "超出允许假设范围的情景被阻断，不生成数值",
+      "基准总投入已超过假设上限的周标为不自洽，不计入缺口",
+      "固定数据版本可重现（iros verify）"
+    ],
+    "limitations": [
+      "只计算处理量的机械关系；不含产品收率、进口、库存、物流与价格，不是汽油需求预测、燃料短缺或炼厂利润结论",
+      "增幅 g 与上限比例 kappa 都是假设，不代表概率；缺口是情景下的计算结果，不是历史真实短缺",
+      "美国全国合计，不区分地区（PADD）、炼厂或公司；周度数据为估计值，只使用当前修订版本"
+    ]
+  },
+  "study_config_hash": "5f2573f5996cd132b4f538993368674f5e49814d5e729d604d3826e1ebbebd17",
+  "started_at": "2026-12-04T00:52:16+00:00",
+  "code": {
+    "package_version": "0.1.0",
+    "source_hash": "a49ebd5eb9d4f4dc84d551e771de345f3b85d890de9a97d073828d3234d661f4",
+    "git_commit": "aadc15c8a1b10ed0587d73c36c2f118df007dc20",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.0",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.3"
+  },
+  "pins": {},
+  "status": "partial",
+  "inputs": [
+    {
+      "role": "inputs",
+      "used": true,
+      "dataset_id": "eia_refinery_gross_inputs",
+      "version_id": "v20261204T005203Z-1f1190aa",
+      "content_hash": "1f1190aa1becda6d6f69ae02841a0316129b4bdc5ca83e83ded73a5bd25ab0a1",
+      "source_status": "use_verified",
+      "use": "scenario",
+      "use_scope": {
+        "status": "in_scope",
+        "uncovered": [],
+        "verified_ranges": [
+          [
+            "2025-01-01",
+            "2025-12-31"
+          ]
+        ],
+        "record_dates": [
+          "2026-10-29"
+        ]
+      },
+      "reference_scope": {
+        "window": [
+          "2015-01-01",
+          "2025-12-31"
+        ],
+        "status": "partial",
+        "uncovered": [
+          [
+            "2015-01-01",
+            "2024-12-31"
+          ]
+        ],
+        "verified_ranges": [
+          [
+            "2025-01-01",
+            "2025-12-31"
+          ]
+        ],
+        "record_dates": [
+          "2026-10-29"
+        ]
+      }
+    },
+    {
+      "role": "capacity",
+      "used": true,
+      "dataset_id": "eia_refinery_operable_capacity",
+      "version_id": "v20261204T005203Z-2ef9ed95",
+      "content_hash": "2ef9ed959f2b8b4d09ff6513542b0b2e66095ab93ac2eb303bce19a7c9213f82",
+      "source_status": "use_verified",
+      "use": "scenario",
+      "use_scope": {
+        "status": "in_scope",
+        "uncovered": [],
+        "verified_ranges": [
+          [
+            "2025-01-01",
+            "2025-12-31"
+          ]
+        ],
+        "record_dates": [
+          "2026-10-29"
+        ]
+      },
+      "reference_scope": {
+        "window": [
+          "2015-01-01",
+          "2025-12-31"
+        ],
+        "status": "partial",
+        "uncovered": [
+          [
+            "2015-01-01",
+            "2024-12-31"
+          ]
+        ],
+        "verified_ranges": [
+          [
+            "2025-01-01",
+            "2025-12-31"
+          ]
+        ],
+        "record_dates": [
+          "2026-10-29"
+        ]
+      }
+    },
+    {
+      "role": "utilization",
+      "used": true,
+      "dataset_id": "eia_refinery_utilization",
+      "version_id": "v20261204T005204Z-6d9342a1",
+      "content_hash": "6d9342a1448c8eab3419ce8fcf521b8a7cee2bdeb09ec9d9084d98e21235680d",
+      "source_status": "use_verified",
+      "use": "scenario",
+      "use_scope": {
+        "status": "in_scope",
+        "uncovered": [],
+        "verified_ranges": [
+          [
+            "2025-01-01",
+            "2025-12-31"
+          ]
+        ],
+        "record_dates": [
+          "2026-10-29"
+        ]
+      },
+      "reference_scope": {
+        "window": [
+          "2015-01-01",
+          "2025-12-31"
+        ],
+        "status": "partial",
+        "uncovered": [
+          [
+            "2015-01-01",
+            "2024-12-31"
+          ]
+        ],
+        "verified_ranges": [
+          [
+            "2025-01-01",
+            "2025-12-31"
+          ]
+        ],
+        "record_dates": [
+          "2026-10-29"
+        ]
+      }
+    }
+  ],
+  "result_hash": "5dc078bfb1489681281839c25a6e95721b387ba5e43bd7127399d277b3a13775",
+  "warnings": [],
+  "unsupported": [
+    {
+      "item": "情景 k105_g10",
+      "kind": "scope",
+      "reason": "输入能力为 C：参数 kappa = 1.05 超出允许范围 [0.9, 1]（可处理上限 ÷ 可运行产能（日历日口径））"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "runs/us_refining_throughput_scenarios_2025-20261204T005216Z-725c1329/result.json",
+      "sha256": "31209bc84e5bec563cfc8dcc69edd18549b763ed15a278cc58706be6eb69e081"
+    },
+    {
+      "path": "reports/us_refining_throughput_scenarios_2025/us_refining_throughput_scenarios_2025-20261204T005216Z-725c1329/report.md",
+      "sha256": "c638b437537ad092c966ca8772bfa7fe9a6fe00a3f6d8c7e0cf01f624b508294"
+    },
+    {
+      "path": "reports/us_refining_throughput_scenarios_2025/us_refining_throughput_scenarios_2025-20261204T005216Z-725c1329/report.html",
+      "sha256": "2c8252d3cb0fcfc5a209305a7202ae31999fe57f493cbf0279b6473b4e65227c"
+    },
+    {
+      "path": "reports/us_refining_throughput_scenarios_2025/us_refining_throughput_scenarios_2025-20261204T005216Z-725c1329/figures/refining_inputs_capacity.png",
+      "sha256": "918eaca4eaeef2d8a4b1bfe03863b87cd2efe19043f8179ba857af1801d39451"
+    },
+    {
+      "path": "reports/us_refining_throughput_scenarios_2025/us_refining_throughput_scenarios_2025-20261204T005216Z-725c1329/figures/refining_utilization_check.png",
+      "sha256": "2425de4d80e407488e8ad477da208b033eff3b21839ea77982c5257520796c37"
+    },
+    {
+      "path": "reports/us_refining_throughput_scenarios_2025/us_refining_throughput_scenarios_2025-20261204T005216Z-725c1329/figures/refining_scenario_shortfall.png",
+      "sha256": "d37d6ccdd0215cf15ad1f168d4c19f23bdde22bdff47d0d061a7da2b7e6213e6"
+    }
+  ],
+  "finished_at": "2026-12-04T00:52:17+00:00"
+}

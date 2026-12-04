@@ -1,0 +1,119 @@
+{
+  "run_id": "ust_par_bond_rate_risk-20261204T005207Z-6e3163ca",
+  "study_id": "ust_par_bond_rate_risk",
+  "study_path": "config/studies/ust_par_bond_rate_risk.yaml",
+  "study_config": {
+    "study_id": "ust_par_bond_rate_risk",
+    "title": "假设平价国债的利率敏感性情景",
+    "question": "以最近一个交易日的美国国债票面收益率构造假设平价债券，收益率平移时价格如何变化？ 久期与久期 + 凸性近似相对完整重新定价的误差有多大？",
+    "result_type": "simulation",
+    "branch": "par_bond_scenarios",
+    "scope": {
+      "market": "US",
+      "currency": "USD",
+      "start": "2026-11-20",
+      "end": "2026-12-04",
+      "frequency": "daily",
+      "vintage_policy": "latest",
+      "relative_dates": {
+        "start": "today-14d",
+        "end": "today"
+      },
+      "evaluated_at": "2026-12-04T00:52:07+00:00",
+      "data_checked_at": {
+        "ust_par_yield_curve": "2026-12-04T00:51:47+00:00"
+      }
+    },
+    "data": {
+      "curve": "ust_par_yield_curve"
+    },
+    "method": {
+      "tenors": [
+        "2Y",
+        "5Y",
+        "10Y",
+        "30Y"
+      ],
+      "coupon_frequency": 2,
+      "shocks_bp": [
+        -200,
+        -100,
+        -50,
+        -25,
+        25,
+        50,
+        100,
+        200
+      ],
+      "finite_difference_bp": 1
+    },
+    "benchmark": "完整重新定价（按冲击后收益率贴现全部现金流）",
+    "evaluation": [
+      "平价债券价格等于面值",
+      "解析修正久期与平价债券封闭解一致",
+      "解析久期、凸性与有限差分重新定价一致",
+      "固定数据版本可重现（iros verify）"
+    ],
+    "limitations": [
+      "假设债券：票息等于基准日票面收益率、恰在付息日估值、无应计利息；不是任何真实国债或债券基金（如 TLT）的风险",
+      "冲击施加在每只债券自身的收益率上（平移），不是对整条曲线的一致重定价；票面收益率不等于零息利率",
+      "冲击幅度是假设情景，不代表概率或预测",
+      "只计算价格变化，不含持有期票息收入、再投资与融资成本"
+    ]
+  },
+  "study_config_hash": "301ef17d555d4f86ae3391c0fb036ec60259885eeaa22b22161d351662d4867a",
+  "started_at": "2026-12-04T00:52:07+00:00",
+  "code": {
+    "package_version": "0.1.0",
+    "source_hash": "a49ebd5eb9d4f4dc84d551e771de345f3b85d890de9a97d073828d3234d661f4",
+    "git_commit": "aadc15c8a1b10ed0587d73c36c2f118df007dc20",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.0",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.3"
+  },
+  "pins": {},
+  "status": "success",
+  "inputs": [
+    {
+      "role": "curve",
+      "used": true,
+      "dataset_id": "ust_par_yield_curve",
+      "version_id": "v20261204T005133Z-c616ecff",
+      "content_hash": "c616ecff46d5d6e891b25e9ad3057415b630165e64a138255dcf7cc120d47407",
+      "source_status": "access_verified",
+      "use": "scenario"
+    }
+  ],
+  "result_hash": "5ee4bd40efea597bdd27ceb7c2b024fe88c649b93d39437672d2dac70094363a",
+  "warnings": [],
+  "unsupported": [],
+  "outputs": [
+    {
+      "path": "runs/ust_par_bond_rate_risk-20261204T005207Z-6e3163ca/result.json",
+      "sha256": "cda67c6a922790b6e52a6ca03ead8f32d926537db7b5a7f82906c30d3b7bda1a"
+    },
+    {
+      "path": "reports/ust_par_bond_rate_risk/ust_par_bond_rate_risk-20261204T005207Z-6e3163ca/report.md",
+      "sha256": "5ad2949d2c5ac657e45347f7befcc1bdf3438b8cfe992ddba2529e0e4077d90c"
+    },
+    {
+      "path": "reports/ust_par_bond_rate_risk/ust_par_bond_rate_risk-20261204T005207Z-6e3163ca/report.html",
+      "sha256": "55105a42153e22883cb0527148fe4a461f212de9250bf296f3e28cc99c718c23"
+    },
+    {
+      "path": "reports/ust_par_bond_rate_risk/ust_par_bond_rate_risk-20261204T005207Z-6e3163ca/figures/scenario_price.png",
+      "sha256": "e9a05c6a2e8be512a37a4c6de9269353dac3664cef174e9155ddc9e87f88f458"
+    },
+    {
+      "path": "reports/ust_par_bond_rate_risk/ust_par_bond_rate_risk-20261204T005207Z-6e3163ca/figures/approx_error.png",
+      "sha256": "83de96c05ffde8aa83a4a32ec69fe326d46d7241d7f6a1e4c1de7e4422e35bad"
+    }
+  ],
+  "finished_at": "2026-12-04T00:52:08+00:00"
+}

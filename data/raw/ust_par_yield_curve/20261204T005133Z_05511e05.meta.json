@@ -1,0 +1,10 @@
+{
+  "path": "raw/ust_par_yield_curve/20261204T005133Z_05511e05.csv",
+  "sha256": "05511e054e7953cd0dec90d113bc66b82119ebadfacb7746a80efe64b6993d7a",
+  "bytes": 18821,
+  "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv",
+  "request": {
+    "year": 2026
+  },
+  "retrieved_at": "2026-12-04T00:51:33+00:00"
+}
