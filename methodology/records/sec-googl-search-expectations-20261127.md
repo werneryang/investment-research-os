@@ -109,3 +109,28 @@ pass_with_corrections — one citation/timing correction (correction 1); no numb
 
 ### left_for_user
 - Whether to read the Q2/Q3 call transcripts to close the call-content items in `not_checked` (earlier GOOGL study left the transcript terms of use unresolved).
+
+## 9. technical_review_addendum
+Appended 2026-12-03; §1–8 above are unchanged. Record SHA-256 before this section: `4d107cd1b8ee9edf2bddd4e46de5b791c1cf0506545bd8c067bf55736517c80a`.
+
+- **reviewed_on:** 2026-12-03
+- **reviewer:** Claude Code (Opus 5.5), investment-research-os session; same reviewer as §8, not an independent human review.
+- **human_review:** 未做；可选。
+- **scope:** closes the call-content item in §8 `not_checked`. Sources are the issuer's own transcripts on the Alphabet IR event pages linked in §3 (Q1 Apr 29, Q2 Jul 22, Q3 Oct 28), read as page text; each page also links a PDF (Last-Modified 2026-05-05 02:09 UTC, 2026-07-23 15:12 UTC, 2026-10-29 19:19 UTC). The pages say the transcript is a convenience copy and the webcast is the full record; the webcast audio was not played. Terms: the site footer points to the Google Terms of Service; the transcripts are read and paraphrased here, not reproduced.
+- **availability:** the remarks were public at the call (16:30 EDT on each date, after the 16:01 8-K), which is the time §3 uses; the written transcripts were posted later (dates above). Both are before the 2026-11-27 cutoff.
+
+### call_content_check
+- **Apr 29 vintage (Q1 call, CFO):** FY26 CapEx raised to 180–190 bn from 175–185 bn, now including investment related to the Intersect acquisition (closed in March); 2027 CapEx expected to increase significantly. Matches §3.
+- **Jul 22 (Q2 call, CFO):** FY26 CapEx raised to 195–205 bn from 180–190 bn, mainly because capacity delivery accelerated; 2027 still expected to rise significantly. Slight FX headwind expected in Q3 after a ~1 pp tailwind in Q2, mainly in Search and YouTube Ads. Search begins lapping in Q3 the acceleration that started in Q3 of the prior year. Wider use of third-party capacity in Q3 as a bridge, with modest near-term margin pressure (Cloud margins, per the Q&A). Matches §3 ("tougher Search comparisons starting Q3, FX headwind and third-party Cloud capacity margin pressure; CapEx lifted in call").
+- **Oct 28 (Q3 call):**
+  - CFO: FY26 CapEx 195–205 bn unchanged; 2027 to increase significantly, details on the Q4 call; higher depreciation and data-center operating costs such as energy; TPU system inventory build and the EC fine payment weighed on Q3 cash flow; third-party bridging capacity came online only at the end of Q3 and ramps in Q4 with near-term Cloud margin headwind. Matches §3.
+  - CBO: FX was the single largest driver of Search's Q2→Q3 deceleration; then vertical effects — in retail, some APAC advertisers hit by the EU ending its de minimis exemption; in media and entertainment, spend normalized after a World Cup-boosted Q2. Matches §3; §3's "retail and media/entertainment ad spend (World Cup comparison)" is a fair short form, though the World Cup point applies to media only and the retail point is the de minimis change.
+  - CEO / CBO: overall query growth, including commercial queries, at a five-year high; many AI Mode queries described as upper-funnel and mostly incremental. No query counts, ads per query, revenue per query or referral data were given. Matches §3's statement that no matched volumes were supplied.
+- **Not in §3, noted for the preregistered tests (no change to §6):** on the Q3 call the CFO said lapping the late-2025 Search acceleration cost about three points of growth in Q3 versus Q2 and expected a couple of points in Q4, plus a slightly larger FX headwind in Q4 at then-current spot rates. This is management attribution, not a measured decomposition; §6's Q4 test already requires FX/comparison checks.
+
+### result
+pass — every call-content statement in §3 is found in the issuer transcripts; no correction. Together with §8, the record's review is 技术复核 2026-12-02 / 2026-12-03；未经人工核对.
+
+### not_checked (remaining)
+- Webcast audio against the transcripts.
+- §4 vendor coverage and pricing statements (unchanged from §8).
