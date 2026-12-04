@@ -53,6 +53,54 @@ def test_treasury_rejects_html_error_page(registry):
         conn.fetch(registry.dataset("ust_par_yield_curve"), {"start": 2024, "end": 2024})
 
 
+# 2023 年及以前的合并档案：小写表头、升序、未发行的期限留空（4 Mo 在 2022-10 才有）
+TREASURY_HISTORY = (
+    "date,1 mo,2 mo,3 mo,4 mo,6 mo,1 yr,2 yr,3 yr,5 yr,7 yr,10 yr,20 yr,30 yr\n"
+    "12/30/2021,0.06,0.05,0.05,,0.19,0.38,0.73,0.98,1.26,1.47,1.52,1.94,1.90\n"
+    "01/03/2022,0.05,0.06,0.08,,0.22,0.40,0.78,1.04,1.37,1.55,1.63,2.05,2.01\n"
+    "10/19/2022,3.43,3.61,3.98,,4.42,4.57,4.55,4.52,4.34,4.24,4.13,4.47,4.15\n"
+    "10/20/2022,3.49,3.65,4.02,4.22,4.43,4.60,4.61,4.60,4.43,4.34,4.23,4.54,4.25\n"
+    "12/29/2023,5.6,5.59,5.4,5.41,5.26,4.79,4.23,4.01,3.84,3.88,3.88,4.2,4.03\n"
+)
+
+
+def test_treasury_history_file_routes_and_filters_years(registry):
+    from investment_os.connectors.treasury import HISTORY_URL, URL_TEMPLATE, TreasuryParCurveConnector
+    http = FakeHttp({HISTORY_URL: TREASURY_HISTORY.encode(),
+                     URL_TEMPLATE.format(year=2024): TREASURY_2024.encode()})
+    conn = TreasuryParCurveConnector(http_get=http, **NO_RETRY)
+    spec = registry.dataset("ust_par_yield_curve")
+    payloads = conn.fetch(spec, {"start": 2022, "end": 2024})
+    assert [p.request for p in payloads] == [{"years": [2022, 2023]}, {"year": 2024}]
+    assert http.calls.count(HISTORY_URL) == 1
+    hist = conn.parse(spec, payloads[0]).staging
+    years = {d.year for d in hist.observation_at}
+    assert years == {2022, 2023}  # 2021 年的行不进入
+    four_m = hist[hist.series_id == "UST_PAR_4M"]
+    # 2022 年有值，当年发行前的空格保留为缺失；2023 年整年有值
+    assert list(four_m.raw_value) == ["", "", "4.22", "5.41"]
+    ten = hist[(hist.series_id == "UST_PAR_10Y")
+               & (hist.observation_at == pd.Timestamp("2023-12-29").date())]
+    assert ten["raw_value"].item() == "3.88"
+
+
+def test_treasury_history_drops_tenor_blank_for_whole_year(registry):
+    from investment_os.connectors.treasury import HISTORY_URL, TreasuryParCurveConnector
+    conn = TreasuryParCurveConnector(http_get=FakeHttp({HISTORY_URL: TREASURY_HISTORY.encode()}), **NO_RETRY)
+    spec = registry.dataset("ust_par_yield_curve")
+    (payload,) = conn.fetch(spec, {"start": 2021, "end": 2021})
+    parsed = conn.parse(spec, payload)
+    assert "UST_PAR_4M" not in parsed.series
+    assert "UST_PAR_4M" not in set(parsed.staging.series_id)
+    assert len(parsed.staging) == 12
+
+
+def test_treasury_rejects_years_before_history(registry):
+    conn = treasury_connector({})
+    with pytest.raises(ValueError, match="1990"):
+        conn.fetch(registry.dataset("ust_par_yield_curve"), {"start": 1989, "end": 1990})
+
+
 def test_ingest_creates_then_dedupes_unchanged(registry, store):
     r1 = ingest(registry, store, "ust_par_yield_curve", {"start": 2024, "end": 2024},
                 treasury_connector({2024: TREASURY_2024}))
