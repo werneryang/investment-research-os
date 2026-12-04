@@ -83,7 +83,7 @@ sources:
   - id: ust_treasury
     name: Treasury 利率数据
     publisher: U.S. Department of the Treasury
-    channel: home.treasury.gov 每日利率数据 CSV 按年下载
+    channel: home.treasury.gov 每日利率档案的静态 CSV（2024 年起每年一个文件，1990–2023 年合成一个文件）
     url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives
     license: 美国联邦政府发布信息；以官网条款为准，再分发前另行确认
     registration: 无需注册或 key
@@ -131,6 +131,14 @@ sources:
           名义票面收益率曲线的期间描述：关键期限水平、利差（长端 − 短端）、蝶式曲率与倒挂天数，
           使用最新修订数据；观测日期 2024-01-01 至 2026-10-22（预期日历核验范围）。不包括时点研究、
           持有期或债券基金回报、预测与交易回测；核验范围之外的日期须先扩展日历核验。
+      - dataset: ust_par_yield_curve
+        status: access_verified
+        date: "2026-12-03"
+        evidence: >-
+          官网改版后旧的按年查询地址返回 404（CI 自 2026-12-02 起取数失败），改用 daily-treasury-rate-archives/ 下的静态文件。
+          新的 2024、2025 年文件解析结果与改版前快照逐行一致；2026 年与 12-01 快照一致，另多 3 个新交易日。
+          1990–2023 合并文件的 10 年期 8506 个交易日与 FRED DGS10 全部相同（同源，只证明接入与解析正确）。
+        scope: 程序化下载日度票面收益率曲线（1990 年起）
 
   - id: fred_graph
     name: FRED 图表导出

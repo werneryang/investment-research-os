@@ -1,4 +1,15 @@
-"""美国财政部日度票面收益率曲线 CSV（按年下载）。"""
+"""美国财政部日度票面收益率曲线 CSV。
+
+2026-12-02 起官网改版，旧的按年查询地址（daily-treasury-rates.csv/{year}/all?...）返回 404。
+现在是静态文件，都在 daily-treasury-rate-archives/ 下：
+
+- 2024 年起每年一个文件 ``par-yield-curve-rates-{year}.csv``，格式与旧地址相同；
+- 2023 年及以前合成一个文件 ``par-yield-curve-rates-1990-2023.csv``：表头小写（``date``、``1 mo``），
+  日期升序，各期限列取全部年份的并集，未发行的期限留空。按年拆开的十年档案日期写法不一致
+  （2010–2019 用两位年份），所以用这个合并文件。
+
+合并文件只取一次，按请求的年份范围解析；某一年里整列为空的期限视为当年没有该列，与旧的按年文件一致。
+"""
 
 from __future__ import annotations
 
@@ -23,16 +34,20 @@ from .base import (
     urllib_get,
 )
 
-URL_TEMPLATE = (
-    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
-    "daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve"
-    "&field_tdr_date_value={year}&page&_format=csv"
-)
+ARCHIVE_BASE = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/"
+URL_TEMPLATE = ARCHIVE_BASE + "par-yield-curve-rates-{year}.csv"
+FIRST_YEARLY_FILE = 2024
+HISTORY_FIRST_YEAR = 1990
+HISTORY_URL = ARCHIVE_BASE + f"par-yield-curve-rates-{HISTORY_FIRST_YEAR}-{FIRST_YEARLY_FILE - 1}.csv"
 SERIES_PREFIX = "UST_PAR_"
 
 
 def series_id_for(tenor_code: str) -> str:
     return f"{SERIES_PREFIX}{tenor_code}"
+
+
+def _looks_like_csv(content: bytes) -> bool:
+    return content.removeprefix(b"\xef\xbb\xbf").strip()[:4].lower() == b"date"
 
 
 class TreasuryParCurveConnector:
@@ -44,21 +59,34 @@ class TreasuryParCurveConnector:
 
     def fetch(self, dataset: DatasetSpec, request: dict[str, Any]) -> list[RawPayload]:
         start, end = _year_range(request)
+        if start < HISTORY_FIRST_YEAR:
+            raise ValueError(f"Treasury 票面收益率曲线从 {HISTORY_FIRST_YEAR} 年开始")
         payloads = []
-        for year in range(start, end + 1):
-            url = URL_TEMPLATE.format(year=year)
-            content = fetch_with_retry(url, self.http_get, **self.retry)
-            if not content.strip().startswith(b"Date"):
-                raise FetchError(f"{year} 年返回内容不是预期的 CSV（前 80 字节：{content[:80]!r}）")
-            payloads.append(RawPayload(content=content, url=url, request={"year": year},
-                                       retrieved_at=now_utc()))
+        if start < FIRST_YEARLY_FILE:
+            last = min(end, FIRST_YEARLY_FILE - 1)
+            payloads.append(self._get(HISTORY_URL, {"years": [start, last]}, f"{start}–{last} 年"))
+        today = date.today()
+        for year in range(max(start, FIRST_YEARLY_FILE), end + 1):
+            try:
+                payloads.append(self._get(URL_TEMPLATE.format(year=year), {"year": year}, f"{year} 年"))
+            except FetchError:
+                # 一月初新一年的文件可能还没发布；已有更早年份的数据时跳过这一年，其余情况照常报错
+                if year == today.year and today.month == 1 and payloads:
+                    continue
+                raise
         return payloads
+
+    def _get(self, url: str, req: dict[str, Any], label: str) -> RawPayload:
+        content = fetch_with_retry(url, self.http_get, **self.retry)
+        if not _looks_like_csv(content):
+            raise FetchError(f"{label}返回内容不是预期的 CSV（前 80 字节：{content[:80]!r}）")
+        return RawPayload(content=content, url=url, request=req, retrieved_at=now_utc())
 
     def parse(self, dataset: DatasetSpec, payload: RawPayload) -> ParsedPayload:
         text = payload.content.decode("utf-8-sig")
         reader = csv.reader(io.StringIO(text))
         header = next(reader, None)
-        if not header or header[0].strip() != "Date":
+        if not header or header[0].strip().lower() != "date":
             raise FetchError("Treasury CSV 缺少 Date 列")
         columns = []
         series: dict[str, dict[str, Any]] = {}
@@ -70,17 +98,29 @@ class TreasuryParCurveConnector:
             sid = series_id_for(tenor.code)
             columns.append((idx, sid))
             series[sid] = {"tenor": tenor.code, "tenor_months": tenor.months, "source_label": label}
+        years = payload.request.get("years")
         rows = []
         for record in reader:
             if not record or not record[0].strip():
                 continue
             obs = _parse_us_date(record[0])
+            if years and not (years[0] <= obs.year <= years[1]):
+                continue
             for idx, sid in columns:
                 raw = record[idx].strip() if idx < len(record) else ""
                 rows.append((sid, obs, raw, None, None))
         if not rows:
             return ParsedPayload(empty_staging(), series)
-        return ParsedPayload(pd.DataFrame(rows, columns=STAGING_COLUMNS), series)
+        df = pd.DataFrame(rows, columns=STAGING_COLUMNS)
+        if years:
+            # 合并文件里，某年整列为空的期限当年尚未发行：去掉，不记作缺失
+            year = pd.to_datetime(df["observation_at"]).dt.year
+            filled = (df["raw_value"] != "").groupby([df["series_id"], year]).transform("any")
+            df = df[filled].reset_index(drop=True)
+            series = {sid: meta for sid, meta in series.items() if sid in set(df["series_id"])}
+            if df.empty:
+                return ParsedPayload(empty_staging(), series)
+        return ParsedPayload(df, series)
 
 
 def _parse_us_date(text: str) -> date:
