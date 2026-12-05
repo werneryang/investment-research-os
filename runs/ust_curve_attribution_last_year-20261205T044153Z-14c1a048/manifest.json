@@ -1,0 +1,271 @@
+{
+  "run_id": "ust_curve_attribution_last_year-20261205T044153Z-14c1a048",
+  "study_id": "ust_curve_attribution_last_year",
+  "study_path": "config/studies/ust_curve_attribution_last_year.yaml",
+  "study_config": {
+    "study_id": "ust_curve_attribution_last_year",
+    "title": "美国国债曲线变化的分解（近一年）",
+    "question": "期间内 10 年期与 2 年期国债收益率及其利差的变化，各有多少来自实际利率、通胀补偿、已实施的政策利率与市场对未来政策路径的定价？",
+    "result_type": "explanatory",
+    "branch": "curve_attribution",
+    "scope": {
+      "market": "US",
+      "currency": "USD",
+      "start": "2025-12-05",
+      "end": "2026-12-05",
+      "frequency": "daily",
+      "vintage_policy": "latest",
+      "relative_dates": {
+        "start": "today-1y",
+        "end": "today"
+      },
+      "evaluated_at": "2026-12-05T04:41:53+00:00",
+      "data_checked_at": {
+        "ust_par_yield_curve": "2026-12-05T04:41:38+00:00",
+        "fred_dfii10": "2026-12-05T04:41:41+00:00",
+        "fred_t10yie": "2026-12-05T04:41:40+00:00",
+        "fred_dff": "2026-12-05T04:41:39+00:00",
+        "fred_dgs10": "2026-12-05T04:41:39+00:00",
+        "fred_cpiaucsl": "2026-12-05T04:41:39+00:00",
+        "fred_walcl": "2026-12-05T04:41:40+00:00"
+      }
+    },
+    "data": {
+      "curve": "ust_par_yield_curve",
+      "real": "fred_dfii10",
+      "breakeven": "fred_t10yie",
+      "policy": "fred_dff",
+      "cross_check": {
+        "dataset": "fred_dgs10",
+        "required": false
+      },
+      "cpi": {
+        "dataset": "fred_cpiaucsl",
+        "required": false
+      },
+      "fed_assets": {
+        "dataset": "fred_walcl",
+        "required": false
+      }
+    },
+    "method": {
+      "long_tenor": "10Y",
+      "short_tenor": "2Y",
+      "share_min_bp": 10,
+      "sensitivity_days": 5,
+      "sensitivity_max_range_pp": 15,
+      "identity_tolerance_bp": 0.5
+    },
+    "benchmark": "期初（窗口内第一个共同观测日）",
+    "evaluation": [
+      "长端恒等式逐日残差不超过 0.5 bp",
+      "Treasury 10Y 与 DGS10 一致（同源）",
+      "端点敏感性",
+      "固定数据版本可重现（iros verify）"
+    ],
+    "limitations": [
+      "会计恒等式分解，不是因果推断",
+      "盈亏平衡通胀含通胀风险溢价与流动性溢价，不等于通胀预期；2Y 与联邦基金利率之差不能拆分为政策预期与期限溢价",
+      "使用最新修订数据；CPI 与美联储总资产只作背景，不参与分解"
+    ]
+  },
+  "study_config_hash": "58328115aa3b5b9fc4129791ea1c580106eaa5bf24775c65d1948217a502bb57",
+  "started_at": "2026-12-05T04:41:53+00:00",
+  "code": {
+    "package_version": "0.1.0",
+    "source_hash": "a49ebd5eb9d4f4dc84d551e771de345f3b85d890de9a97d073828d3234d661f4",
+    "git_commit": "5cb8dffc569ef87aeece16440bba7854a24192db",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.0",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.3"
+  },
+  "pins": {},
+  "status": "success",
+  "inputs": [
+    {
+      "role": "curve",
+      "used": true,
+      "dataset_id": "ust_par_yield_curve",
+      "version_id": "v20261205T044128Z-e823443d",
+      "content_hash": "e823443d248af4b648d50477c7559504b58289b8fa25e53f1f857562be1e6f6c",
+      "source_status": "use_verified",
+      "use": "descriptive",
+      "use_scope": {
+        "status": "partial",
+        "uncovered": [
+          [
+            "2026-10-23",
+            "2026-12-05"
+          ]
+        ],
+        "verified_ranges": [
+          [
+            "2024-01-01",
+            "2026-10-22"
+          ]
+        ],
+        "record_dates": [
+          "2026-10-23"
+        ]
+      }
+    },
+    {
+      "role": "real",
+      "used": true,
+      "dataset_id": "fred_dfii10",
+      "version_id": "v20261205T044141Z-2fb2c854",
+      "content_hash": "2fb2c854862d8c99a7ffe731bf97b3de2744692a7cd21bc3937e17dc2ba4874a",
+      "source_status": "use_verified",
+      "use": "descriptive",
+      "use_scope": {
+        "status": "partial",
+        "uncovered": [
+          [
+            "2026-10-23",
+            "2026-12-05"
+          ]
+        ],
+        "verified_ranges": [
+          [
+            "2024-01-01",
+            "2026-10-22"
+          ]
+        ],
+        "record_dates": [
+          "2026-11-15"
+        ]
+      }
+    },
+    {
+      "role": "breakeven",
+      "used": true,
+      "dataset_id": "fred_t10yie",
+      "version_id": "v20261205T044140Z-3752b076",
+      "content_hash": "3752b076434e13e0a55176d6c15084107552c75467d7ba1d7707905de89a7e3c",
+      "source_status": "use_verified",
+      "use": "descriptive",
+      "use_scope": {
+        "status": "partial",
+        "uncovered": [
+          [
+            "2026-10-23",
+            "2026-12-05"
+          ]
+        ],
+        "verified_ranges": [
+          [
+            "2024-01-01",
+            "2026-10-22"
+          ]
+        ],
+        "record_dates": [
+          "2026-11-15"
+        ]
+      }
+    },
+    {
+      "role": "policy",
+      "used": true,
+      "dataset_id": "fred_dff",
+      "version_id": "v20261205T044139Z-b9cc29fa",
+      "content_hash": "b9cc29fa49961af1ed85c14394efeaab50f410712fcf17206be591c6e003877b",
+      "source_status": "use_verified",
+      "use": "descriptive",
+      "use_scope": {
+        "status": "partial",
+        "uncovered": [
+          [
+            "2026-10-23",
+            "2026-12-05"
+          ]
+        ],
+        "verified_ranges": [
+          [
+            "2024-01-01",
+            "2026-10-22"
+          ]
+        ],
+        "record_dates": [
+          "2026-11-15"
+        ]
+      }
+    },
+    {
+      "role": "cross_check",
+      "used": true,
+      "dataset_id": "fred_dgs10",
+      "version_id": "v20261205T044139Z-0bba0102",
+      "content_hash": "0bba0102cd85747b3ea0873baa88f195d6154fbaeaa110f71e0a904404d848e9",
+      "source_status": "access_verified",
+      "use": "descriptive"
+    },
+    {
+      "role": "cpi",
+      "used": true,
+      "dataset_id": "fred_cpiaucsl",
+      "version_id": "v20261205T044139Z-5782fbf5",
+      "content_hash": "5782fbf5d1df34f09fc2ddb6dd5e823194f7702be1a22242e94870ea31f7b9af",
+      "source_status": "use_verified",
+      "use": "descriptive",
+      "use_scope": {
+        "status": "partial",
+        "uncovered": [
+          [
+            "2026-01-01",
+            "2026-12-05"
+          ]
+        ],
+        "verified_ranges": [
+          [
+            "1947-12-01",
+            "2025-12-31"
+          ]
+        ],
+        "record_dates": [
+          "2026-11-15"
+        ]
+      }
+    },
+    {
+      "role": "fed_assets",
+      "used": true,
+      "dataset_id": "fred_walcl",
+      "version_id": "v20261205T044140Z-897ee25c",
+      "content_hash": "897ee25c9c8d6672bd5d7f8e8fa01f8c093a645d88eec3ce5019331e38e2ce77",
+      "source_status": "access_verified",
+      "use": "descriptive"
+    }
+  ],
+  "result_hash": "64244e2687d834804b31bfde9e5a938184e4fcb65c85e4f30aa7e692a7d3f2ac",
+  "warnings": [],
+  "unsupported": [],
+  "outputs": [
+    {
+      "path": "runs/ust_curve_attribution_last_year-20261205T044153Z-14c1a048/result.json",
+      "sha256": "3aed6a4c202bee758b3e91dcd69efcc6e14723ac044a39eb447f9c2abb9a9db8"
+    },
+    {
+      "path": "reports/ust_curve_attribution_last_year/ust_curve_attribution_last_year-20261205T044153Z-14c1a048/report.md",
+      "sha256": "67e1e158a63be3b8e21c6e9e35cc2d8cc2696a6b826a3b28ae6a02c81cf3b176"
+    },
+    {
+      "path": "reports/ust_curve_attribution_last_year/ust_curve_attribution_last_year-20261205T044153Z-14c1a048/report.html",
+      "sha256": "2539a9188518ee6baf559ee348d5d747e44096d7d2799f08edf7e63316a1a64b"
+    },
+    {
+      "path": "reports/ust_curve_attribution_last_year/ust_curve_attribution_last_year-20261205T044153Z-14c1a048/figures/attribution_bars.png",
+      "sha256": "9c9f0f40a9f2271082c7a9e985b6512d1a9c12f24fbea1681cba65bc0802628a"
+    },
+    {
+      "path": "reports/ust_curve_attribution_last_year/ust_curve_attribution_last_year-20261205T044153Z-14c1a048/figures/attribution_path.png",
+      "sha256": "46861a4e84f7f7168ab1474e5dda4d82b58e5c46041916fe7fa510cdb3406e2e"
+    }
+  ],
+  "finished_at": "2026-12-05T04:41:55+00:00"
+}
